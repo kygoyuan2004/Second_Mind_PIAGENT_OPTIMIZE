@@ -46,3 +46,7 @@ Normal tasks keep the original 20-turn/10-minute limit. Deep Q&A keeps 50 turns/
 Only the selected Vault is accessible to the read tools. The path policy checks exclusions, symbolic links and reparse points. The server adds the configured credential to the selected upstream request in memory.
 
 See [Pi migration report](../MIGRATION_REPORT.md), [data flow](data-flow.md), and [API](api.md). The [v0.2.1 source archive](https://github.com/kygoyuan2004/Second-Mind/tree/v0.2.1/archive/pi) preserves the previous Pi implementation and its tests.
+
+## Writing flow
+
+The active Vault supplies its own template catalog. Direct editing goes from the authenticated workspace to the draft store without a model. AI editing uses the same selected outline. Diary tasks receive the new entry and the selected template, with Vault lookup tools disabled. When the date already exists, the store keeps the original prefix in the private preview, rechecks the target file and saves only after confirmation. A conflicting edit can refresh that preview without a new model call. See the [writing API](api.md#note-and-diary-templates).

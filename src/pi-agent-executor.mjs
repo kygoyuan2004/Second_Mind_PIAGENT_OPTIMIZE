@@ -112,7 +112,7 @@ export async function executePiTask(manager, task, conversation, binding) {
   let children = 0;
   const run = async (session, prompt, childRole) => {
     const citations = readLineCitations(session);
-    const vault = await createVaultTools(manager.store, session, { onRead: citations.remember, onRetrieval(result) {
+    const vault = task.kind === 'diary' ? [] : await createVaultTools(manager.store, session, { onRead: citations.remember, onRetrieval(result) {
       manager.emitRetrievalEmbedding(task, result);
       emit('activity', { toolName: 'knowledge_search', stage: 'completed', title: '知识库检索完成', message: '路线 ' + result.route });
     } });

@@ -1,3 +1,4 @@
+import { fillTemplate, writingPrompt } from './writing-templates.mjs';
 import { registerEvidence, citedEvidence } from './knowledge-evidence.mjs';
 import { KnowledgeInventories, isInventoryRequest, inventoryRange, inventoryError } from './knowledge-inventory.mjs';
 import { markPublicMessage } from '../public-errors.mjs';
@@ -541,6 +542,28 @@ export class KnowledgeAgentManager {
     return result;
   }
 
+  async prepareWritingInput(body, now) {
+    if (body.kind === 'diary') {
+      return this.store.prepareDatedDocument('diary', body.date, body.templateId, body.localTemplate);
+    }
+    if (body.kind !== 'scratch') throw agentError(400, '请选择日记或随心记。', 'INVALID_DRAFT_KIND');
+    const day = new Intl.DateTimeFormat('sv-SE', { timeZone: this.timeZone }).format(new Date(now));
+    return this.store.prepareNote(body.templateId, day, body.localTemplate);
+  }
+
+  async createWritingDraft(userId, body) {
+    await this.ready;
+    const prompt = String(body.prompt || '').replace(/(?:\r?\n)+$/, '');
+    if (prompt.length > 12_000) throw agentError(413, '单条内容最多 12000 个字符。', 'PROMPT_TOO_LONG');
+    const attachments = validateAttachments(body.attachments);
+    const prepared = await this.prepareWritingInput(body, this.now());
+    return this.store.createDraft({
+      userId, kind: body.kind, date: prepared.date, attachments,
+      prepared: { ...prepared, manual: true, blankTemplate: !prompt.trim() },
+      content: fillTemplate(body.kind, prepared, prompt),
+    });
+  }
+
   async createTask(userId, body) {
     const releaseMutation = this.beginConversationMutation(userId, 'create');
     try {
@@ -601,6 +624,34 @@ export class KnowledgeAgentManager {
       now: taskCreatedAt, timeZone: this.timeZone,
     }) : null;
     this.validateTaskModel?.(userId, { ...body, webSearch: webSearch && !learningReview }, model, effort);
+    let prepared = null;
+    let candidates = [];
+    let date = null;
+    let taskPrompt;
+    if (kind === 'qa') {
+      taskPrompt = learningReview ? learningReviewPrompt(learningReview) : `用户问题：\n${prompt}`;
+    } else if (kind === 'diary' || kind === 'scratch') {
+      prepared = await this.prepareWritingInput(body, taskCreatedAt);
+      date = prepared.date || null;
+      taskPrompt = writingPrompt(kind, prepared, prompt);
+    } else if (kind === 'plan') {
+      prepared = await this.store.prepareDatedDocument(kind, body.date);
+      date = prepared.date;
+      taskPrompt = [
+        '用户本次口述或输入：',
+        prompt,
+        '',
+        '指定模板：',
+        prepared.template,
+        '',
+        prepared.current
+          ? `同日原文件（必须保留其独有内容）：\n${prepared.current}`
+          : '同日文件尚不存在，请按模板新建完整内容。',
+      ].join('\n');
+    } else {
+      taskPrompt = prompt;
+    }
+
     if (!conversation) {
       const now = taskCreatedAt;
       conversation = {
@@ -618,32 +669,6 @@ export class KnowledgeAgentManager {
       };
       this.conversations.set(conversation.id, conversation);
       createdConversation = true;
-    }
-
-    let prepared = null;
-    let candidates = [];
-    let date = null;
-    let taskPrompt;
-    if (kind === 'qa') {
-      taskPrompt = learningReview ? learningReviewPrompt(learningReview) : `用户问题：\n${prompt}`;
-    } else if (kind === 'diary' || kind === 'plan') {
-      prepared = await this.store.prepareDatedDocument(kind, body.date);
-      date = prepared.date;
-      taskPrompt = [
-        '用户本次口述或输入：',
-        prompt,
-        '',
-        '指定模板：',
-        prepared.template,
-        '',
-        prepared.current
-          ? `同日原文件（必须保留其独有内容）：\n${prepared.current}`
-          : '同日文件尚不存在，请按模板新建完整内容。',
-      ].join('\n');
-    } else if (kind === 'scratch') {
-      taskPrompt = `请将下面的内容与附件整理为新的随心学习记录：\n\n${prompt}`;
-    } else {
-      taskPrompt = prompt;
     }
 
     const task = {
