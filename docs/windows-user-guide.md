@@ -1,4 +1,4 @@
-# Second Mind Pi Windows 桌面版
+# Second Mind Windows 桌面版
 
 支持 Windows 10/11 x64。安装包已带有 Node.js、Python、媒体处理组件和 Pi Agent Core 与 Pi AI，无需预先安装开发工具。
 

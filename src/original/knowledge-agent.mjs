@@ -224,6 +224,7 @@ function candidateContext(results, task) {
   let used = 0;
   const blocks = [];
   for (const [index, result] of results.entries()) {
+    const included = {};
     const block = [
       `${index + 1}. 路径：${result.path}`,
       result.heading ? `   标题：${result.heading}` : '',
@@ -232,9 +233,11 @@ function candidateContext(results, task) {
       result.relatedPaths?.length ? `   关联原文/整理版：${result.relatedPaths.join(' · ')}` : '',
       result.snippet ? `   片段：${result.snippet}` : '',
       ...(result.passages || []).map((p) =>
-        `   ${registerEvidence(task, p)} ${p.headings.join(' › ')} 第${p.line}行：${p.quote}`),
+        `   ${registerEvidence(included, p)} ${p.headings.join(' › ')} 第${p.line}行：${p.quote}`),
     ].filter(Boolean).join('\n');
     if (used + block.length > 24_000) break;
+    // Register only the actual passages that fit into the model's context.
+    for (const passage of included.evidence?.values() || []) registerEvidence(task, passage);
     blocks.push(block);
     used += block.length;
   }
@@ -323,7 +326,8 @@ export class KnowledgeAgentManager {
   persistConversations() {
     const snapshot = {
       version: 1,
-      conversations: [...this.conversations.values()],
+      // Paired browsers use isolated, in-memory conversations for this link only.
+      conversations: [...this.conversations.values()].filter(item => !String(item.userId).startsWith('paired:')),
     };
     const operation = async () => {
       const temporary = `${this.conversationFile}.${process.pid}.${crypto.randomUUID()}.tmp`;
@@ -910,6 +914,10 @@ export class KnowledgeAgentManager {
             : '以下候选用于定位原文；回答前必须用 read_note_lines 定点读取实际文件，复杂或低置信问题继续主动检索。',
           '',
           candidateContext(task.candidates, task),
+          ...(!retrieval.exhaustive && task.candidates.length ? [
+            '',
+            '以上是检索候选。先调用 read_note_lines 核对相关文件的正文再作答。按返回的行号在每个结论后标注〔依据：完整相对路径#行号〕。',
+          ] : []),
         ].join('\n');
         this.emit(task, 'activity', {
           stage: 'completed',

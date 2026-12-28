@@ -40,7 +40,7 @@ jobs:
           New-Item -ItemType Directory -Force $acceptance | Out-Null
           $process = Start-Process -FilePath $installers[0].FullName -ArgumentList @('/S', "/D=$installed") -Wait -PassThru
           if ($process.ExitCode -ne 0) { throw "Installer exited $($process.ExitCode)" }
-          foreach ($file in @('Second Mind Pi.exe', 'resources/runtime/node/node.exe', 'resources/backend/node_modules/@earendil-works/pi-ai/dist/index.js', 'resources/backend/node_modules/@earendil-works/pi-agent-core/dist/index.js')) {
+          foreach ($file in @('Second Mind.exe', 'resources/runtime/node/node.exe', 'resources/backend/node_modules/@earendil-works/pi-ai/dist/index.js', 'resources/backend/node_modules/@earendil-works/pi-agent-core/dist/index.js')) {
             if (!(Test-Path (Join-Path $installed $file))) { throw "Installed artifact missing: $file" }
           }
           "CI_INSTALL_ROOT=$installed" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
@@ -52,8 +52,8 @@ jobs:
             sha256 = (Get-FileHash $installers[0].FullName -Algorithm SHA256).Hash.ToLowerInvariant()
             installed = $installed
           } | ConvertTo-Json | Set-Content (Join-Path $acceptance 'installation.json') -Encoding utf8
-          Get-CimInstance Win32_Process -Filter "Name='Second Mind Pi.exe'" | Where-Object {
-            $_.ExecutablePath -eq (Join-Path $installed 'Second Mind Pi.exe')
+          Get-CimInstance Win32_Process -Filter "Name='Second Mind.exe'" | Where-Object {
+            $_.ExecutablePath -eq (Join-Path $installed 'Second Mind.exe')
           } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
       - name: Native ACL, filesystem and process-tree checks on the installed artifact
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
@@ -76,7 +76,7 @@ jobs:
         timeout-minutes: 5
         shell: pwsh
         run: |
-          $env:SECOND_MIND_PACKAGED_EXECUTABLE = Join-Path $env:CI_INSTALL_ROOT 'Second Mind Pi.exe'
+          $env:SECOND_MIND_PACKAGED_EXECUTABLE = Join-Path $env:CI_INSTALL_ROOT 'Second Mind.exe'
           $node = Join-Path $env:CI_INSTALL_ROOT 'resources/runtime/node/node.exe'
           & $node --import ./test/test-environment.mjs --test --test-reporter=spec --test-timeout=150000 test/desktop-shell.electron.mjs 2>&1 | Tee-Object "$env:CI_ACCEPTANCE_ROOT/electron.log"
           if ($LASTEXITCODE -ne 0) { throw 'Packaged Electron GUI acceptance failed' }
@@ -95,7 +95,7 @@ jobs:
           if ($install.ExitCode -ne 0) { throw "Claude v0.2.1 installer exited $($install.ExitCode)" }
           $exe = Join-Path $oldRoot 'Second Mind.exe'
           Get-Process -Name 'Second Mind' -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $exe } | Stop-Process -Force
-          node scripts/desktop-coexistence.mjs pair "$env:RUNNER_TEMP/two-desktop-editions" $exe "$env:CI_INSTALL_ROOT/Second Mind Pi.exe"
+          node scripts/desktop-coexistence.mjs pair "$env:RUNNER_TEMP/two-desktop-editions" $exe "$env:CI_INSTALL_ROOT/Second Mind.exe"
           exit $LASTEXITCODE
       - name: Upgrade and uninstall preserve user state and external Vault
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
@@ -118,7 +118,7 @@ jobs:
           foreach ($file in @($stateSentinel, $vaultSentinel)) {
             if (!(Test-Path $file) -or (Get-Content $file -Raw).Trim() -ne $token) { throw "Upgrade changed preserved file: $file" }
           }
-          $uninstaller = Join-Path $env:CI_INSTALL_ROOT 'Uninstall Second Mind Pi.exe'
+          $uninstaller = Join-Path $env:CI_INSTALL_ROOT 'Uninstall Second Mind.exe'
           if (!(Test-Path $uninstaller)) { throw 'Upgrade did not install an uninstaller' }
           $testUninstaller = Join-Path $env:CI_ACCEPTANCE_ROOT 'uninstall-lifecycle-check.exe'
           Copy-Item $uninstaller $testUninstaller -Force
@@ -126,7 +126,7 @@ jobs:
           # actual uninstall completion rather than only spawning a temp copy.
           $process = Start-Process -FilePath $testUninstaller -ArgumentList "/S /currentuser _?=$env:CI_INSTALL_ROOT" -Wait -PassThru
           if ($process.ExitCode -ne 0) { throw "Uninstaller exited $($process.ExitCode)" }
-          if (Test-Path (Join-Path $env:CI_INSTALL_ROOT 'Second Mind Pi.exe')) { throw 'Uninstaller left application executable' }
+          if (Test-Path (Join-Path $env:CI_INSTALL_ROOT 'Second Mind.exe')) { throw 'Uninstaller left application executable' }
           foreach ($file in @($stateSentinel, $vaultSentinel)) {
             if (!(Test-Path $file) -or (Get-Content $file -Raw).Trim() -ne $token) { throw "Uninstall changed preserved file: $file" }
           }

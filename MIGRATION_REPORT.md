@@ -1,4 +1,4 @@
-# Second Mind · Pi Agent 迁移验收
+# Second Mind 迁移验收
 
 2026 年 11 月 25 日，Pi Agent 版完成 Phase 0–7 验收。上游基线为 `b54ac6ba6379`，本次公开源码取自本地签收版本 `fc5e803358468bdd196c6fc8f424dc9f175df02b`。两个 Pi 运行时依赖均在清单和锁文件中固定为 1.6.0。[原版基线](https://github.com/kygoyuan2004/Second-Mind/commit/b54ac6ba637981b43804874e9fcbecc1d1468718) · [源码对比说明](README.md#comparison)
 

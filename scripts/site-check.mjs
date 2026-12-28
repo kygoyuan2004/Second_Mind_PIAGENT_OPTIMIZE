@@ -23,14 +23,14 @@ const htmlValidator = new HtmlValidate({
   extends: ['html-validate:recommended'],
 });
 const SCREENSHOT_DIMENSIONS = new Map([
-  ['second-mind-qa.png', [1440, 1050]],
-  ['second-mind-execution.png', [1440, 1050]],
+  ['second-mind-qa.png', [1920, 1080]],
+  ['second-mind-execution.png', [1920, 1080]],
   ['second-mind-provider-config.png', [1440, 1050]],
-  ['second-mind-diary.png', [1280, 960]],
-  ['second-mind-plan.png', [1280, 960]],
-  ['second-mind-source.png', [1440, 1050]],
-  ['second-mind-schedule.png', [1280, 960]],
-  ['second-mind-mobile.png', [360, 800]],
+  ['second-mind-diary.png', [1920, 1080]],
+  ['second-mind-plan.png', [1920, 1080]],
+  ['second-mind-source.png', [1920, 1080]],
+  ['second-mind-schedule.png', [1920, 1080]],
+  ['second-mind-mobile.png', [1080, 1740]],
 ]);
 
 function fail(message) {
@@ -163,6 +163,13 @@ async function validateReference(reference, htmlRelative, htmlByPath, descriptio
   if (hashIndex !== -1 && reference.slice(hashIndex + 1)) {
     const fragment = decodeURIComponent(reference.slice(hashIndex + 1));
     const targetRelative = path.relative(SITE_OUTPUT, target).split(path.sep).join('/');
+    if (targetRelative === 'assets/videos/full-tour.mp4') {
+      // Media fragments seek in time. Only the nine chapter boundaries are valid here.
+      if (!/^t=(?:0|18|36|55|72|90|108|126|144)$/u.test(fragment)) {
+        fail(htmlRelative + ': invalid chapter fragment ' + fragment);
+      }
+      return;
+    }
     const targetHtml = htmlByPath.get(targetRelative) ?? await readFile(target, 'utf8');
     if (!new Set(idsIn(targetHtml)).has(fragment)) {
       fail(`${htmlRelative}: missing fragment #${fragment} in ${targetRelative}`);
@@ -520,11 +527,37 @@ async function main() {
     if (/\son[a-z]+\s*=/i.test(html)) fail(`${htmlRelative}: inline event handlers are not allowed`);
     if (/<(?:iframe|form)\b/i.test(html)) fail(`${htmlRelative}: forms and embedded remote frames are not allowed`);
 
+    const language = locale === 'en' ? 'en' : 'zh';
+    const tourBase = SITE_BASE + 'assets/videos/full-tour.mp4';
+    for (const point of [0, 18, 36, 55, 72, 90, 108, 126, 144]) {
+      if (!html.includes('href="' + tourBase + '#t=' + point + '" data-tour="' + point + '"') ||
+          !html.includes('data-moment="' + point + '"')) fail(htmlRelative + ': missing chapter ' + point);
+    }
+    const mainRecording = SITE_BASE + 'assets/videos/hero-overview-' + language;
+    for (const suffix of ['.mp4', '.jpg', '.vtt']) {
+      if (!html.includes(mainRecording + suffix)) fail(htmlRelative + ': missing main recording ' + suffix);
+    }
+    if (/\b(?:autoplay|loop)\b/u.test(tags(html, 'video').join(' '))) fail(htmlRelative + ': recordings require explicit playback');
+    // The mobile walkthrough and every short must have a poster, file
+    // and language-specific captions, even for the on-demand dialog.
+    for (const chapter of ['device-link', 'quick-look', 'demo-citation', 'demo-review', 'demo-draft-schedule', 'demo-video-notes', 'full-tour']) {
+      const base = SITE_BASE + 'assets/videos/' + chapter;
+      if (!html.includes(base + '.mp4')) fail(htmlRelative + ': missing chapter ' + chapter);
+      for (const suffix of ['.mp4', '.jpg', '-' + language + '.vtt']) {
+        await validateReference(base + suffix, htmlRelative, htmlByPath, 'local recording');
+      }
+    }
+    for (const tag of tags(html, 'video')) {
+      if (attribute(tag, 'preload') !== 'none' || !/\bcontrols\b/.test(tag)) {
+        fail(htmlRelative + ': provide controls and defer loading media');
+      }
+    }
     const activeResources = [
       ...tags(html, 'script').map((tag) => ['script', attribute(tag, 'src')]),
       ...tags(html, 'img').map((tag) => ['image', attribute(tag, 'src')]),
       ...tags(html, 'video').map((tag) => ['video', attribute(tag, 'src')]),
       ...tags(html, 'video').map((tag) => ['poster', attribute(tag, 'poster')]),
+      ...tags(html, 'track').map((tag) => ['captions', attribute(tag, 'src')]),
       ...tags(html, 'source').map((tag) => ['media source', attribute(tag, 'src')]),
       ...linkTagsByRel(html, 'icon').map((tag) => ['icon', attribute(tag, 'href')]),
       ...linkTagsByRel(html, 'stylesheet').map((tag) => ['stylesheet', attribute(tag, 'href')]),

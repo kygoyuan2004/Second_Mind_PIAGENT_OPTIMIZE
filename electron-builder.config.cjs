@@ -2,7 +2,7 @@
 const path = require('node:path');
 module.exports = {
   appId: 'io.secondmind.pi.desktop',
-  productName: 'Second Mind Pi',
+  productName: 'Second Mind',
   artifactName: 'SecondMindPi-${version}-windows-${arch}-setup.${ext}',
   directories: { output: 'dist/windows', buildResources: 'build/assets' },
   asar: true,
@@ -28,12 +28,15 @@ module.exports = {
     console.log(`Verified ${result.filesVerified} packaged production dependency files, including both Pi runtime entry points`);
   },
   win: {
+    icon: 'desktop/ui/icon.png',
     target: [{ target: 'nsis', arch: ['x64'] }],
     signAndEditExecutable: false,
     requestedExecutionLevel: 'asInvoker',
     legalTrademarks: 'Third-party names remain the property of their owners.',
   },
   nsis: {
+    include: 'scripts/windows-product-path.nsh',
+    menuCategory: 'Second Mind',
     oneClick: false,
     perMachine: false,
     allowElevation: false,
@@ -43,6 +46,6 @@ module.exports = {
     deleteAppDataOnUninstall: false,
     runAfterFinish: true,
     installerLanguages: ['zh_CN', 'en_US'],
-    shortcutName: 'Second Mind Pi',
+    shortcutName: 'Second Mind',
   },
 };

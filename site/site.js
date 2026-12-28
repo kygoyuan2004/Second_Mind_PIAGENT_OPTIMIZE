@@ -489,35 +489,47 @@ function setupViewer(viewer) {
 }
 setupViewer(document.querySelector('#viewer'));
 
-function setupVideo(video) {
-  let visible = false;
-  const chapter = video.closest('[role="tabpanel"]');
-  const badge = document.getElementById(chapter.getAttribute('aria-labelledby')).querySelector('small');
-  function showDuration() {
-    const seconds = Math.round(video.duration);
-    badge.textContent = Number.isFinite(seconds) && seconds > 0
-      ? Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0')
-      : label('实机录屏', 'Recording');
+
+// Start only on a user gesture. A hidden tab should never keep narrating.
+function playRecordingAt(video, seconds) {
+  const seek = () => { video.currentTime = seconds; };
+  if (video.readyState) seek();
+  else video.addEventListener('loadedmetadata', seek, { once: true });
+  video.focus({ preventScroll: true });
+  if (!video.closest('dialog')) {
+    video.scrollIntoView({ block: 'center', behavior: motion.matches ? 'instant' : 'smooth' });
   }
-  showDuration();
-  video.addEventListener('durationchange', showDuration);
-  let userPaused = false;
-  let active = false;
-  function sync() {
-    const next = visible && !video.closest('[role="tabpanel"]').hidden && !document.hidden;
-    if (next === active) return;
-    active = next;
-    if (!active) video.pause();
-    else if (!motion.matches && !userPaused) video.play().catch(() => {});
-  }
-  video.addEventListener('pause', () => { if (active && !video.ended) userPaused = true; });
-  video.addEventListener('play', () => { userPaused = false; });
-  document.addEventListener('visibilitychange', sync);
-  motion.addEventListener('change', () => { if (motion.matches) video.pause(); });
-  video.closest('[data-tabs]').addEventListener('tabchange', sync);
-  onScreen(video, seen => { visible = seen; sync(); });
+  video.play().catch(() => { /* Keep the native controls and the file link available. */ });
 }
-document.querySelectorAll('video').forEach(setupVideo);
+document.addEventListener('play', event => {
+  if (event.target.tagName !== 'VIDEO') return;
+  document.querySelectorAll('video').forEach(video => {
+    if (video !== event.target) video.pause();
+  });
+}, true);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) document.querySelectorAll('video').forEach(video => video.pause());
+});
+document.querySelectorAll('.link-demo').forEach(section => {
+  const video = section.querySelector('video');
+  const markers = Array.from(section.querySelectorAll('[data-device-time]'));
+  markers.forEach(button => button.addEventListener('click', () => {
+    playRecordingAt(video, Number(button.dataset.deviceTime));
+  }));
+  video.addEventListener('timeupdate', () => {
+    const current = markers.filter(button => Number(button.dataset.deviceTime) <= video.currentTime).at(-1);
+    markers.forEach(button => {
+      if (current === button && !video.ended) button.setAttribute('aria-current', 'true');
+      else button.removeAttribute('aria-current');
+    });
+  });
+});
+
+document.querySelectorAll('.theater[data-tabs]').forEach(group => {
+  group.addEventListener('tabchange', () => {
+    group.querySelectorAll('[role="tabpanel"][hidden] video').forEach(video => video.pause());
+  });
+});
 
 function copySelection(value, button) {
   const field = document.createElement('textarea');
@@ -567,3 +579,123 @@ if ('IntersectionObserver' in window && !motion.matches) {
     if (element.getBoundingClientRect().top > window.innerHeight) reveal.observe(element);
   });
 }
+
+// Revisit the two recorded answers. No API client, network request or account.
+const proof = document.getElementById('proof-dialog');
+if (proof && typeof proof.showModal === 'function') {
+  const turns = Array.from(proof.querySelectorAll('.proof-turn'));
+  const scroll = proof.querySelector('.proof-scroll');
+  const input = proof.querySelector('#misses');
+  const result = proof.querySelector('#miss-result');
+  function recalculate() {
+    const misses = Number(input.value);
+    const percentage = (misses / 10).toFixed(1) + '%';
+    result.value = misses.toLocaleString('en-US') + ' / 1,000 = ' + percentage;
+    input.setAttribute('aria-valuetext', label(misses + ' 次，' + percentage, misses + ' misses, ' + percentage));
+  }
+  input.addEventListener('input', recalculate);
+  recalculate();
+  function showTurn(index) {
+    turns.forEach((turn, i) => { turn.hidden = i !== index; });
+    scroll.scrollTop = 0;
+  }
+  turns.forEach((turn, i) => {
+    const references = turn.querySelectorAll('[data-inspect]');
+    const choose = selected => {
+      references.forEach(button => {
+        const chosen = button === selected;
+        button.setAttribute('aria-pressed', String(chosen));
+        document.getElementById(button.getAttribute('aria-controls')).hidden = !chosen;
+      });
+    };
+    references.forEach(button => button.addEventListener('click', () => choose(button)));
+    turn.querySelector('.proof-next').addEventListener('click', () => {
+      showTurn(1 - i);
+      const question = turns[1 - i].querySelector('.proof-prompt');
+      question.tabIndex = -1;
+      question.focus({ preventScroll: true });
+    });
+  });
+  const save = proof.querySelector('.proof-save a');
+  const saveStatus = proof.querySelector('.proof-save small');
+  const note = saveStatus.textContent;
+  saveStatus.setAttribute('role', 'status');
+  save.addEventListener('click', () => {
+    saveStatus.textContent = label('已请求下载两轮问答，请查看浏览器的下载记录。', 'Download requested. Look for both answers in your browser downloads.');
+  });
+  document.querySelector('.open-proof').addEventListener('click', () => {
+    saveStatus.textContent = note;
+    document.querySelectorAll('video').forEach(video => video.pause());
+    proof.showModal();
+    showTurn(0);
+  });
+  proof.querySelector('.proof-close').addEventListener('click', () => proof.close());
+} else {
+  document.querySelector('.open-proof')?.setAttribute('hidden', '');
+}
+
+// Chapter links are direct MP4 links when a dialog is unavailable.
+const tourPlayer = document.getElementById('tour-player');
+if (tourPlayer && typeof tourPlayer.showModal === 'function') {
+  const video = tourPlayer.querySelector('video');
+  const steps = Array.from(tourPlayer.querySelectorAll('[data-moment]'));
+  const nowPlaying = tourPlayer.querySelector('#tour-current');
+  let pending = null;
+  let previous;
+  function highlight(t) {
+    const step = steps.filter(button => Number(button.dataset.moment) <= t + .02).at(-1);
+    if (!step || step === previous) return;
+    previous?.removeAttribute('aria-current');
+    previous = step;
+    step.setAttribute('aria-current', 'true');
+    nowPlaying.textContent = step.querySelector('span').textContent;
+    const list = step.parentElement;
+    const top = step.getBoundingClientRect().top - list.getBoundingClientRect().top;
+    if (top < 0 || top + step.offsetHeight > list.clientHeight) {
+      list.scrollTop += top - (list.clientHeight - step.offsetHeight) / 2;
+    }
+  }
+  function seek() {
+    if (pending === null || !video.readyState || !tourPlayer.open) return;
+    video.currentTime = pending;
+    pending = null;
+  }
+  function start(seconds) {
+    if (!tourPlayer.open) tourPlayer.showModal();
+    pending = seconds;
+    highlight(seconds);
+    seek();
+    video.play().catch(() => { /* Native controls and the download link remain available. */ });
+  }
+  document.querySelectorAll('[data-tour]').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      start(Number(link.dataset.tour));
+    });
+  });
+  steps.forEach(step => step.addEventListener('click', () => start(Number(step.dataset.moment))));
+  video.addEventListener('loadedmetadata', seek);
+  video.addEventListener('timeupdate', () => { if (pending === null && tourPlayer.open) highlight(video.currentTime); });
+  tourPlayer.querySelector('.tour-close').addEventListener('click', () => tourPlayer.close());
+  tourPlayer.addEventListener('click', event => {
+    const r = tourPlayer.getBoundingClientRect();
+    if (event.target === tourPlayer &&
+        (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom)) {
+      tourPlayer.close();
+    }
+  });
+  tourPlayer.addEventListener('close', () => {
+    if (tourPlayer.open) return;
+    video.pause();
+    pending = null;
+  });
+}
+document.querySelector('[data-quick-tab]')?.addEventListener('click', event => {
+  const tab = document.getElementById('film-tab-quick-look');
+  const video = document.querySelector('#film-quick-look video');
+  if (!tab || !video || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  tab.click();
+  playRecordingAt(video, 0);
+});

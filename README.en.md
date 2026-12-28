@@ -1,8 +1,10 @@
 <p align="center">
-  <a href="docs/assets/second-mind-hero.png"><img src="docs/assets/second-mind-hero.png" width="800" alt="The Second Mind owl with a notebook under a violet night sky"></a>
+  <a href="docs/review-workflow.md"><img src="docs/assets/share-en.jpg" width="790" alt="Ask your notes. Check the source. Can speculative decoding speed up the first token?"></a>
 </p>
 
-<h1 align="center">Second Mind · Pi Agent Edition</h1>
+<p align="center"><a href="docs/device-link.md">Pair a second device · setup guide in Chinese</a></p>
+
+<h1 align="center">Second Mind</h1>
 <p align="center">Ask your Obsidian notes a question. Open a citation to read the line behind the answer.</p>
 
 <p align="center">
@@ -14,6 +16,10 @@
 </p>
 
 Second Mind is a self-hosted Obsidian workspace for one administrator. Ask when your notes recommend keyword search over vector search. Pi searches the selected Vault, reads the matching passages, and can go back for more evidence. The task record shows each tool call and the number of model calls. Open a citation to judge the answer for yourself.
+
+**“Will speculative decoding speed up my first token?”** Connect a model in the app, ask the three example notes, check a citation, ask a follow-up and save the exchange with its sources. To [replay a recorded answer and export a study note](docs/review-workflow.md#english) without a key, run `npm ci` followed by `npm run demo:review` in this development branch. Published installers already support AI Q&A. The sample and export features are in development.
+
+[Full tour with Mandarin narration](docs/assets/videos/full-tour.mp4) ([English captions](docs/assets/videos/full-tour-en.vtt)) · [Watch the 45-second demo](docs/assets/videos/hero-overview-en.mp4) · [Pair a device and choose a model](docs/assets/pairing/device-link.mp4)
 
 [![Pi answering a question with citations to a public demo note](docs/assets/second-mind-pi-qa.png)](docs/assets/second-mind-pi-qa.png)
 
@@ -33,7 +39,7 @@ The comparison uses the upstream revision that shipped Claude Agent SDK 0.3.247.
 | Citations | Registered verbatim passages as evidence | `cite_passage` verifies the quotation and its supplied starting line. The model can reread after a mismatch, and streaming output filters unregistered evidence identifiers |
 | Conversations and usage | SDK sessions carried conversations forward and thinking events displayed token estimates | Change model, protocol or reasoning effort in the same conversation. The task shows model calls and provider-reported input/output tokens, including how many calls reported usage when totals are partial |
 
-Ordinary Q&A retains its 20-turn, 10-minute limit. Deep Q&A can use up to 50 turns, 30 minutes and two read-only subagents. Per-Vault indexes, learning reviews and the draft approval flow for diaries, plans and scratch notes are also available.
+Second Mind does not cap the number of questions. For each question, normal mode allows up to 20 model steps in 10 minutes. Deep mode allows up to 50 steps in 30 minutes and two read-only subagents. Per-Vault indexes, learning reviews and the draft approval flow for diaries, plans and scratch notes are also available.
 
 <a name="quick-start"></a>
 

@@ -1,6 +1,6 @@
-# Second Mind Pi v0.3.0
+# Second Mind v0.3.0
 
-Second Mind Pi can run alongside the Claude SDK edition. Both editions support local knowledge Q&A. Pi also accepts OpenAI Chat Completions connections, runs up to six read-only tools in parallel within a model turn, tracks which note lines it has read and verifies quotations against the source line.
+Second Mind can run alongside the Claude SDK edition. Both editions support local knowledge Q&A. Pi also accepts OpenAI Chat Completions connections, runs up to six read-only tools in parallel within a model turn, tracks which note lines it has read and verifies quotations against the source line.
 
 | System | Installer |
 | --- | --- |

@@ -1,8 +1,10 @@
 <p align="center">
-  <a href="docs/assets/second-mind-hero.png"><img src="docs/assets/second-mind-hero.png" width="800" alt="Second Mind 的猫头鹰，坐在紫色星空下的笔记本上"></a>
+  <a href="docs/review-workflow.md"><img src="docs/assets/share-zh.jpg" width="790" alt="问自己的笔记，点开看原文。示例问题是投机解码能否缩短首字等待。"></a>
 </p>
 
-<h1 align="center">Second Mind · Pi Agent 版</h1>
+<p align="center"><a href="docs/device-link.md">在手机或另一台电脑上使用 · 设备配对指南</a></p>
+
+<h1 align="center">Second Mind</h1>
 <p align="center">向自己的 Obsidian 笔记提问，点开回答中的引文，回到写下它的那一行。</p>
 
 <p align="center">
@@ -14,6 +16,10 @@
 </p>
 
 Second Mind 是面向单管理员的自托管 Obsidian 工作台。比如，你可以问「我的笔记里，关键词检索和向量检索分别适合什么情况？」Pi 会在所选知识库搜索、读原文，必要时再查一轮。展开任务记录，可以看到它实际调用了几次模型、用了哪些工具。点开引文，可以自己判断答案是否站得住脚。
+
+**“让 AI 总结长文时，等第一个字特别慢。开投机解码有用吗？”** 在工作台连接模型，向[三篇示例笔记](desktop/review-notes/zh/)提问，点开引文，追问，再把问答和出处一起保存。也可以在本开发分支执行 `npm ci` 和 `npm run demo:review`，[回放实测问答、核对引文并导出学习卡片](docs/review-workflow.md)。回放无需密钥。公开安装包已有 AI 问答，暂未包含这套示例、保存问答和卡片导出。
+
+[2 分 48 秒完整演示](docs/assets/videos/full-tour.mp4) · [20 秒手机演示](docs/assets/videos/quick-look.mp4) · [45 秒普通话问答版](docs/assets/videos/hero-overview-zh.mp4) · [设备连接与模型切换](docs/device-link.md)
 
 [![Pi 版知识问答界面，演示笔记中的回答和原文引文](docs/assets/second-mind-pi-qa.png)](docs/assets/second-mind-pi-qa.png)
 
@@ -33,7 +39,7 @@ Second Mind 是面向单管理员的自托管 Obsidian 工作台。比如，你�
 | 引用核验 | 确认连续原文并登记段落依据 | `cite_passage` 校验引文和传入的起始行。行号有误时模型可重读，流式输出会过滤未登记的依据标识 |
 | 会话与用量 | 使用 SDK 会话续聊，思考事件展示估算 token | 同一对话可切换模型、协议和推理强度。任务展示实际模型调用次数和供应商报告的输入、输出 token，缺报时标注统计范围 |
 
-普通问答保留 20 轮、10 分钟的上限。深度问答最多 50 轮、30 分钟，可按需启用两个只读子任务。多库独立索引、学习回顾，以及日记、计划、随心记的草稿确认流程也都保留。
+Second Mind 对提问次数不设上限。处理单个问题时，普通模式最多执行 20 轮模型推理、用时 10 分钟，深度模式最多执行 50 轮、用时 30 分钟，可按需启用两个只读子任务。多库独立索引、学习回顾，以及日记、计划、随心记的草稿确认流程也都保留。
 
 <a name="quick-start"></a>
 

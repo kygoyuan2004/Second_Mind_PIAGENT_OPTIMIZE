@@ -43,9 +43,10 @@ await build({
     artifactName: 'SecondMindPi-${version}-macos-${arch}.${ext}',
     files: ['desktop/**/*', 'platform/*.mjs', 'package.json', '!node_modules/**'],
     mac: {
+      icon: 'desktop/ui/icon.png',
       identity: null, notarize: false, hardenedRuntime: false, minimumSystemVersion: lock.minimumSystemVersion,
       category: 'public.app-category.productivity',
-      extendInfo: { NSMicrophoneUsageDescription: 'Record audio when you choose to dictate a Second Mind Pi note.' },
+      extendInfo: { NSMicrophoneUsageDescription: 'Record audio when you choose to dictate a Second Mind note.' },
     },
     dmg: { sign: false, writeUpdateInfo: false },
     extraResources: [

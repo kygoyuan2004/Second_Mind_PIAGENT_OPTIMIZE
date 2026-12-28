@@ -136,15 +136,15 @@ async function readOutline(scan, name, signal) {
   return { path: name, totalLines, headings };
 }
 
-export async function createVaultTools(store, task, { onRetrieval } = {}) {
+export async function createVaultTools(store, task, { onRetrieval, onRead } = {}) {
   const policy = task.pathPolicy ||= await new VaultPathPolicy(store.root, store.config?.excludedPaths).initialize();
   const ledger = task.coverage ||= new ReadingCoverage();
   for (const item of task.candidates || []) ledger.candidate(item.path);
   const scan = async (name, signal, visit) => {
     name = relative(name, policy);
     try {
-      const { value: totalLines, version } = await scanNote(policy, name, signal, visit);
-      return { totalLines, entry: ledger.observe(name, totalLines, version) };
+      const { value: totalLines, version, file } = await scanNote(policy, name, signal, visit);
+      return { totalLines, size: file.stat.size, entry: ledger.observe(name, totalLines, version) };
     } catch (error) {
       signal?.throwIfAborted();
       if (ledger.entries.has(name) || error.status === 413) ledger.fail(name);
@@ -177,18 +177,21 @@ export async function createVaultTools(store, task, { onRetrieval } = {}) {
       path: notePath, startLine: integer(1, 2147483647), limit: integer(1, 200) }, ['path'],
       async ({ path, startLine = 1, limit = 160 }, signal) => {
         let bytes = 0, full = false;
-        const output = [];
-        const { totalLines, entry } = await scan(path, signal, (number, text, oversized) => {
+        const lines = [];
+        const { totalLines, entry, size: fileSize } = await scan(path, signal, (number, text, oversized) => {
           if (full || number < startLine || number >= startLine + limit) return;
           const line = String(number) + '│ ' + text;
           const size = Buffer.byteLength(line) + 1;
           if (oversized || bytes + size > 32768) { full = true; return; }
           bytes += size;
-          output.push(line);
+          lines.push(text);
         });
         if (startLine > Math.max(1, totalLines)) throw Error('起始行超过笔记总行数。');
-        if (full && !output.length) { ledger.fail(entry.path); throw Error('该行超过 32 KiB，未计入已读。'); }
-        const end = startLine + output.length - 1;
+        if (full && !lines.length) { ledger.fail(entry.path); throw Error('该行超过 32 KiB，未计入已读。'); }
+        const end = startLine + lines.length - 1;
+        signal?.throwIfAborted();
+        onRead?.({ entry, startLine, lines, size: fileSize });
+        const output = lines.map((text, i) => (startLine + i) + '│ ' + text);
         return { ...ledger.read(entry, startLine, end), readRange: output.length ? [startLine, end] : null, text: output.join('\n') };
       }),
     nativeTool('glob_notes', '按 glob 分页枚举库内笔记。', { pattern: string(256), path: directory, offset, limit: integer(1, 500) }, [],

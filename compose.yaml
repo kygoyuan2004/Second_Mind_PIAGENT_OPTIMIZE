@@ -13,7 +13,7 @@ services:
       NODE_ENV: production
       HOST: 0.0.0.0
       PORT: 8787
-      APP_NAME: "${APP_NAME:-Second Mind Pi}"
+      APP_NAME: "${APP_NAME:-Second Mind}"
       VAULT_LABEL: "${VAULT_LABEL:-My Obsidian Vault}"
       TIMEZONE: "${TIMEZONE:-UTC}"
       TRUST_PROXY: "${TRUST_PROXY:-false}"

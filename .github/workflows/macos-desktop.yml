@@ -51,9 +51,9 @@ jobs:
           security list-keychains -d user -s "$keychain" "$previous"
           security unlock-keychain -p "$password" "$keychain"
           hdiutil attach -readonly -nobrowse -mountpoint "$mount" "$dir/$name"
-          app="$work/Applications/Second Mind Pi.app"
+          app="$work/Applications/Second Mind.app"
           mkdir -p "$work/Applications"
-          ditto "$mount/Second Mind Pi.app" "$app"
+          ditto "$mount/Second Mind.app" "$app"
           codesign --verify --deep --strict --verbose=2 "$app"
           codesign -dv --verbose=2 "$app" 2>&1 | grep -F 'Signature=adhoc'
           test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$app/Contents/Info.plist")" = io.secondmind.pi.desktop
@@ -62,7 +62,7 @@ jobs:
           "$runtime/python" -c 'import av, ctranslate2, faster_whisper, onnxruntime, yt_dlp'
           "$runtime/ffmpeg" -hide_banner -loglevel error -f lavfi -i sine=duration=0.1 "$work/test.wav"
           "$runtime/ffprobe" -v error -show_streams "$work/test.wav" | grep -F codec_type=audio
-          export SECOND_MIND_PACKAGED_EXECUTABLE="$app/Contents/MacOS/Second Mind Pi"
+          export SECOND_MIND_PACKAGED_EXECUTABLE="$app/Contents/MacOS/Second Mind"
           node --test --test-timeout=180000 test/desktop-shell.electron.mjs
           (cd "$dir" && shasum -a 256 "$name" > SHA256SUMS.txt && shasum -a 256 -c SHA256SUMS.txt)
       - uses: actions/upload-artifact@v4

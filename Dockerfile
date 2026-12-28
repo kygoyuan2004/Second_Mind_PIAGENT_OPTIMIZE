@@ -16,7 +16,7 @@ RUN --mount=type=cache,target=/root/.npm \
 
 FROM ${NODE_IMAGE} AS runtime
 
-LABEL org.opencontainers.image.title="Second Mind · Pi Agent" \
+LABEL org.opencontainers.image.title="Second Mind" \
       org.opencontainers.image.description="Self-hosted, source-grounded Obsidian knowledge assistant" \
       org.opencontainers.image.source="https://github.com/kygoyuan2004/Second_Mind_PIAGENT_OPTIMIZE" \
       org.opencontainers.image.licenses="MIT"

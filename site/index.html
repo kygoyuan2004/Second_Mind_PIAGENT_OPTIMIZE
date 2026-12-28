@@ -20,8 +20,8 @@
     <meta property="og:image:alt" content="Second Mind 可溯源问答界面">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7f4">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121b22">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f9fc">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a1527">
     <link rel="icon" href="/Second_Mind_PIAGENT_OPTIMIZE/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/Second_Mind_PIAGENT_OPTIMIZE/styles.css">
     <script src="/Second_Mind_PIAGENT_OPTIMIZE/site.js" defer></script>
@@ -29,8 +29,8 @@
   <body>
     <a class="skip-link" href="#main">跳到主要内容</a>
     <header>
-      <nav class="shell nav" aria-label="主导航">
-        <a class="brand" href="/Second_Mind_PIAGENT_OPTIMIZE/"><span class="mark" aria-hidden="true">SM</span><strong>Second Mind</strong><small>Pi Agent</small></a>
+      <nav class="shell nav front-nav" aria-label="主导航">
+        <a class="brand" href="/Second_Mind_PIAGENT_OPTIMIZE/"><img class="mark" width="32" height="32" src="/Second_Mind_PIAGENT_OPTIMIZE/favicon.svg" alt="Second Mind" aria-hidden="true"><strong>Second Mind</strong></a>
         <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-links">菜单 <span aria-hidden="true">☰</span></button>
         <div class="nav-links" id="nav-links">
           <a href="#capabilities">核心体验</a>
@@ -43,21 +43,260 @@
       </nav>
     </header>
     <main id="main">
-      <section id="hero" class="hero" data-sync-key="hero" aria-labelledby="hero-title">
+      <section id="hero" class="hero front" data-sync-key="hero" aria-labelledby="hero-title">
         <div class="shell">
-          <div class="hero-spread">
-            <div>
-              <p class="release-line">
-                <span>Pi Agent</span> · <span class="release-context">自托管 Obsidian 知识工作台</span></p>
-              <h1 id="hero-title">让每个答案<br>都<mark>可核验</mark>。</h1>
-              <p class="lede">在自己的 Obsidian 知识库里提问。回到引用的那一行，核对本周的进展，再决定把什么写进明天。</p>
+          <div class="front-spread">
+            <div class="front-copy">
+              <p class="front-line">你的 Obsidian 知识工作台</p>
+              <h1 id="hero-title">问一问笔记，<br>再<span>核对原文。</span></h1>
+              <p class="front-lede">在自己的笔记里找答案，沿着引用回到原文。摘下一句话，写进今天的回顾，也可以排进明天的计划。</p>
               <div class="actions">
-                <a class="button primary" href="#quickstart">源码试用与 Docker 部署 ↓</a> <a class="button" href="https://github.com/kygoyuan2004/Second_Mind_PIAGENT_OPTIMIZE">GitHub 源码 <span aria-hidden="true">↗</span></a>
+                <a class="button try-now" href="#capabilities">体验 AI 问答 <span aria-hidden="true">→</span></a>
+              <a class="button primary" href="#quickstart">部署到本机</a>
               </div>
-              <p class="platforms">Windows / Linux 桌面端 · Docker Web · BYOK</p>
+              <p class="front-small">在网页回放真实问答，无需安装。</p>
             </div>
-            <img class="evidence-drawing" src="/Second_Mind_PIAGENT_OPTIMIZE/evidence.svg" width="580" height="350" alt="展开的 Markdown 笔记，引用 [1] 指向原文第 5 行">
+            <div class="tour-preview">
+              <a class="tour-cover" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/full-tour.mp4" data-tour="0" aria-haspopup="dialog">
+                <img width="1620" height="1040" fetchpriority="high" src="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/tour-cover-zh.jpg" alt="打开的笔记上写着一个问题，超时的请求只有 1% 吗？旁边的引用指向第 15 行。">
+                <span class="tour-play"><i aria-hidden="true"></i>播放完整演示 <time datetime="PT168S">02:48</time></span>
+              </a>
+              <div class="tour-under">
+                <span>开发版实录 · 普通话合成旁白</span>
+                <a class="watch-quick" href="#film-quick-look" data-quick-tab><i aria-hidden="true"></i>看 20 秒短片</a>
+              </div>
+            </div>
           </div>
+          <nav class="tour-row" aria-label="完整演示章节">
+            <div class="tour-label">
+              <strong>按章节看</strong>
+              <a download href="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/full-tour.mp4">下载全片 ↓</a>
+            </div>
+            <div class="tour-chapters">
+              <a href="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/full-tour.mp4#t=0" data-tour="0" aria-label="播放 00:00 搜索笔记" aria-haspopup="dialog"><time datetime="PT0S">00:00</time><span>搜原文</span></a>
+              <a href="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/full-tour.mp4#t=18" data-tour="18" aria-label="播放 00:18 直接问 AI" aria-haspopup="dialog"><time datetime="PT18S">00:18</time><span>问 AI</span></a>
+              <a href="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/full-tour.mp4#t=36" data-tour="36" aria-label="播放 00:36 查证与追问" aria-haspopup="dialog"><time datetime="PT36S">00:36</time><span>查引用</span></a>
+              <a href="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/full-tour.mp4#t=55" data-tour="55" aria-label="播放 00:55 我的回顾" aria-haspopup="dialog"><time datetime="PT55S">00:55</time><span>我的回顾</span></a>
+              <a href="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/full-tour.mp4#t=72" data-tour="72" aria-label="播放 01:12 AI 学习回顾" aria-haspopup="dialog"><time datetime="PT72S">01:12</time><span>学习回顾</span></a>
+              <a href="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/full-tour.mp4#t=90" data-tour="90" aria-label="播放 01:30 安排明天" aria-haspopup="dialog"><time datetime="PT90S">01:30</time><span>做计划</span></a>
+              <a href="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/full-tour.mp4#t=108" data-tour="108" aria-label="播放 01:48 随心记与日记" aria-haspopup="dialog"><time datetime="PT108S">01:48</time><span>记想法</span></a>
+              <a href="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/full-tour.mp4#t=126" data-tour="126" aria-label="播放 02:06 整理视频" aria-haspopup="dialog"><time datetime="PT126S">02:06</time><span>视频整理</span></a>
+              <a href="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/full-tour.mp4#t=144" data-tour="144" aria-label="播放 02:24 手机接着问" aria-haspopup="dialog"><time datetime="PT144S">02:24</time><span>连手机</span></a>
+            </div>
+          </nav>
+        </div>
+        <dialog id="tour-player" aria-labelledby="tour-name">
+          <div class="tour-head">
+            <div><strong id="tour-name">完整功能演示</strong><span id="tour-current"></span></div>
+            <button type="button" class="tour-close" autofocus>关闭 <span aria-hidden="true">×</span></button>
+          </div>
+          <div class="tour-layout">
+            <video controls playsinline preload="none" width="1536" height="960" id="tour-video" aria-label="Second Mind 完整功能演示" poster="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/full-tour.jpg">
+              <source src="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/full-tour.mp4" type="video/mp4">
+              <track kind="captions" label="中文" srclang="zh" src="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/full-tour-zh.vtt">
+              <track kind="captions" label="English" srclang="en" src="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/full-tour-en.vtt">
+              <a href="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/full-tour.mp4">打开 MP4</a>
+            </video>
+            <div class="tour-list" role="group" aria-label="跳到指定章节">
+              <button type="button" data-moment="0" aria-controls="tour-video"><span>搜索笔记</span><time datetime="PT0S">00:00</time></button>
+              <button type="button" data-moment="18" aria-controls="tour-video"><span>直接问 AI</span><time datetime="PT18S">00:18</time></button>
+              <button type="button" data-moment="36" aria-controls="tour-video"><span>查证与追问</span><time datetime="PT36S">00:36</time></button>
+              <button type="button" data-moment="55" aria-controls="tour-video"><span>我的回顾</span><time datetime="PT55S">00:55</time></button>
+              <button type="button" data-moment="72" aria-controls="tour-video"><span>AI 学习回顾</span><time datetime="PT72S">01:12</time></button>
+              <button type="button" data-moment="90" aria-controls="tour-video"><span>安排明天</span><time datetime="PT90S">01:30</time></button>
+              <button type="button" data-moment="108" aria-controls="tour-video"><span>随心记与日记</span><time datetime="PT108S">01:48</time></button>
+              <button type="button" data-moment="126" aria-controls="tour-video"><span>整理视频</span><time datetime="PT126S">02:06</time></button>
+              <button type="button" data-moment="144" aria-controls="tour-video"><span>手机接着问</span><time datetime="PT144S">02:24</time></button>
+            </div>
+          </div>
+          <div class="tour-foot">
+            <p>50 篇技术笔记摘录 · Qwen4-Max · 部分等待已剪短。手机为浏览器模拟，开发版功能可能与公开版不同。</p>
+            <a href="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/full-tour.mp4" download>下载 MP4 ↓</a>
+          </div>
+        </dialog>
+      </section>
+
+      <section id="demos" class="section shell" data-sync-key="demos" aria-labelledby="demos-title">
+        <h2 id="demos-title">把 AI 的回答，查到原文那一行</h2>
+        <p class="intro">从 50 篇技术笔记的摘录出发，看 Qwen4-Max 如何查证、整理和生成草稿。开发版实录，已剪短等待时间。</p>
+        <div class="theater" data-tabs>
+          <div class="tablist chapter-list" role="tablist" aria-label="演示章节">
+            <button type="button" role="tab" id="film-tab-hero-overview" aria-controls="film-hero-overview" aria-selected="true" tabindex="0"><strong>AI 答完，点开原文</strong><small>0:45</small></button>
+            <button type="button" role="tab" id="film-tab-quick-look" aria-controls="film-quick-look" aria-selected="false" tabindex="-1"><strong>手机问电脑里的笔记</strong><small>0:20</small></button>
+            <button type="button" role="tab" id="film-tab-demo-citation" aria-controls="film-demo-citation" aria-selected="false" tabindex="-1"><strong>从引文摘到「我的回顾」</strong><small>0:36</small></button>
+            <button type="button" role="tab" id="film-tab-demo-review" aria-controls="film-demo-review" aria-selected="false" tabindex="-1"><strong>AI 读了哪几篇？</strong><small>0:27</small></button>
+            <button type="button" role="tab" id="film-tab-demo-draft-schedule" aria-controls="film-demo-draft-schedule" aria-selected="false" tabindex="-1"><strong>三项计划，只保留两项</strong><small>0:31</small></button>
+            <button type="button" role="tab" id="film-tab-demo-video-notes" aria-controls="film-demo-video-notes" aria-selected="false" tabindex="-1"><strong>放大视频里的公式</strong><small>0:38</small></button>
+          </div>
+          <div id="film-hero-overview" class="panel chapter" role="tabpanel" aria-labelledby="film-tab-hero-overview" tabindex="0">
+            <div class="theater-screen">
+              <video controls playsinline preload="none" width="1536" height="960" poster="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/hero-overview-zh.jpg" src="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/hero-overview-zh.mp4" aria-label="普通话旁白 · 核对两个时间门槛">
+                <track kind="captions" src="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/hero-overview-zh.vtt" srclang="zh" label="中文">
+                <a href="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/hero-overview-zh.mp4">普通话旁白 · 核对两个时间门槛</a>
+              </video>
+            </div>
+            <div class="chapter-caption">
+              <strong>普通话旁白 · 核对两个时间门槛</strong>
+              <a class="enlarge" download href="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/hero-overview-zh.mp4">下载视频 ↓</a>
+            </div>
+            <button type="button" class="interactive open-proof" aria-haspopup="dialog" aria-controls="proof-dialog">亲手核对片中的引用 <span aria-hidden="true">↗</span></button>
+            <ol class="chapter-steps"><li>问 P99</li><li>查两处引用</li><li>导出对话</li></ol>
+          </div>
+          <div id="film-quick-look" class="panel chapter" role="tabpanel" aria-labelledby="film-tab-quick-look" tabindex="0">
+            <div class="theater-screen">
+              <video controls playsinline preload="none" width="1536" height="960" poster="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/quick-look.jpg" src="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/quick-look.mp4" aria-label="手机问电脑里的笔记">
+                <track kind="captions" src="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/quick-look-zh.vtt" srclang="zh" label="中文">
+                <a href="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/quick-look.mp4">手机问电脑里的笔记</a>
+              </video>
+            </div>
+            <div class="chapter-caption">
+              <strong>手机问电脑里的笔记</strong>
+              <a class="enlarge" download href="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/quick-look.mp4">下载视频 ↓</a>
+            </div>
+            <ol class="chapter-steps"><li>选千问</li><li>改思考强度</li><li>查公式</li></ol>
+          </div>
+          <div id="film-demo-citation" class="panel chapter" role="tabpanel" aria-labelledby="film-tab-demo-citation" tabindex="0">
+            <div class="theater-screen">
+              <video controls playsinline preload="none" width="1536" height="960" poster="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/demo-citation.jpg" src="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/demo-citation.mp4" aria-label="从引文摘到「我的回顾」">
+                <track kind="captions" src="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/demo-citation-zh.vtt" srclang="zh" label="中文">
+                <a href="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/demo-citation.mp4">从引文摘到「我的回顾」</a>
+              </video>
+            </div>
+            <div class="chapter-caption">
+              <strong>从引文摘到「我的回顾」</strong>
+              <a class="enlarge" download href="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/demo-citation.mp4">下载视频 ↓</a>
+            </div>
+            <ol class="chapter-steps"><li>定位第 7 行</li><li>摘录</li><li>复核后导出</li></ol>
+          </div>
+          <div id="film-demo-review" class="panel chapter" role="tabpanel" aria-labelledby="film-tab-demo-review" tabindex="0">
+            <div class="theater-screen">
+              <video controls playsinline preload="none" width="1536" height="960" poster="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/demo-review.jpg" src="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/demo-review.mp4" aria-label="AI 读了哪几篇？">
+                <track kind="captions" src="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/demo-review-zh.vtt" srclang="zh" label="中文">
+                <a href="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/demo-review.mp4">AI 读了哪几篇？</a>
+              </video>
+            </div>
+            <div class="chapter-caption">
+              <strong>AI 读了哪几篇？</strong>
+              <a class="enlarge" download href="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/demo-review.mp4">下载视频 ↓</a>
+            </div>
+            <ol class="chapter-steps"><li>指定范围</li><li>看执行记录</li><li>核对覆盖数</li></ol>
+          </div>
+          <div id="film-demo-draft-schedule" class="panel chapter" role="tabpanel" aria-labelledby="film-tab-demo-draft-schedule" tabindex="0">
+            <div class="theater-screen">
+              <video controls playsinline preload="none" width="1536" height="960" poster="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/demo-draft-schedule.jpg" src="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/demo-draft-schedule.mp4" aria-label="三项计划，只保留两项">
+                <track kind="captions" src="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/demo-draft-schedule-zh.vtt" srclang="zh" label="中文">
+                <a href="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/demo-draft-schedule.mp4">三项计划，只保留两项</a>
+              </video>
+            </div>
+            <div class="chapter-caption">
+              <strong>三项计划，只保留两项</strong>
+              <a class="enlarge" download href="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/demo-draft-schedule.mp4">下载视频 ↓</a>
+            </div>
+            <ol class="chapter-steps"><li>预览草稿</li><li>改标题</li><li>检查日程</li></ol>
+          </div>
+          <div id="film-demo-video-notes" class="panel chapter" role="tabpanel" aria-labelledby="film-tab-demo-video-notes" tabindex="0">
+            <div class="theater-screen">
+              <video controls playsinline preload="none" width="1536" height="960" poster="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/demo-video-notes.jpg" src="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/demo-video-notes.mp4" aria-label="放大视频里的公式">
+                <track kind="captions" src="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/demo-video-notes-zh.vtt" srclang="zh" label="中文">
+                <a href="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/demo-video-notes.mp4">放大视频里的公式</a>
+              </video>
+            </div>
+            <div class="chapter-caption">
+              <strong>放大视频里的公式</strong>
+              <a class="enlarge" download href="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/demo-video-notes.mp4">下载视频 ↓</a>
+            </div>
+            <ol class="chapter-steps"><li>上传视频</li><li>放大配图</li><li>确认笔记</li></ol>
+          </div>
+        </div>
+        <dialog id="proof-dialog" aria-labelledby="proof-name">
+          <div class="proof-head">
+            <h2 id="proof-name">主片里的两轮问答</h2>
+            <button type="button" class="proof-close" autofocus>关闭</button>
+          </div>
+          <div class="proof-scroll">
+          <div class="proof-turn">
+            <p class="proof-prompt">P99 是 1.451 毫秒，能说只有 1% 的请求超过 1 毫秒吗？用两句话讲清楚。</p>
+            <p class="proof-model">Qwen4-Max  ·  回答节选</p>
+            <p class="proof-answer">不能。P99 = 1.451 ms 只表示 99% 的请求延迟不超过 1.451 ms，并不能推出&quot;只有 1% 超过 1 ms&quot;。超过 1 ms 的比例可能远大于 1%。</p>
+            <div class="proof-refs">
+              <span>点行号查原文</span><button type="button" data-inspect="9" aria-controls="passage-9" aria-pressed="true"><b>1</b>第 9 行</button><button type="button" data-inspect="15" aria-controls="passage-15" aria-pressed="false"><b>2</b>第 15 行</button>
+            </div>
+            <div class="proof-lines" aria-live="polite" aria-atomic="true">
+              <div id="passage-9" class="proof-quote">
+                <span>P50、P95 与 P99.md · 第 9 行</span>
+                <blockquote lang="zh-CN">表示 host 侧测量到的端到端 / host timing（具体覆盖范围取决于 notebook 如何计时）有 99% 不超过 <mark>1.451 ms</mark>。</blockquote>
+              </div>
+              <div id="passage-15" class="proof-quote" hidden>
+                <span>P50、P95 与 P99.md · 第 15 行</span>
+                <blockquote lang="zh-CN">并不能推出&quot;<mark>只有 1% 超过 1 ms</mark>&quot;。</blockquote>
+              </div>
+            </div>
+            <button type="button" class="proof-next">再追问，超时率怎么算？ →</button>
+          </div>
+          <div class="proof-turn" hidden>
+            <p class="proof-prompt">那超时率怎么算？拿 1000 次里超时 37 次举例，一句话就好。</p>
+            <p class="proof-model">Qwen4-Max  ·  回答节选</p>
+            <p class="proof-answer">超时率（deadline miss ratio）就是直接从原始样本数出超过 deadline 的次数再除以总次数，37 ÷ 1000 = 3.7%，即所有推理延迟样本中超过 deadline 的样本占比，而不是从 P99 反推。</p>
+            <div class="proof-refs">
+              <span>点行号查原文</span><button type="button" data-inspect="17" aria-controls="passage-17" aria-pressed="true"><b>1</b>第 17 行</button><button type="button" data-inspect="27" aria-controls="passage-27" aria-pressed="false"><b>2</b>第 27 行</button>
+            </div>
+            <div class="proof-lines" aria-live="polite" aria-atomic="true">
+              <div id="passage-17" class="proof-quote">
+                <span>P50、P95 与 P99.md · 第 17 行</span>
+                <blockquote lang="zh-CN">到底有多少样本超过 1.000 ms，必须直接从<mark>原始样本计算</mark>：</blockquote>
+              </div>
+              <div id="passage-27" class="proof-quote" hidden>
+                <span>P50、P95 与 P99.md · 第 27 行</span>
+                <blockquote lang="zh-CN">即所有推理延迟样本中<mark>超过 deadline 的样本占比</mark>。它和分位数是互补的：分位数告诉你&quot;99% 的样本落在哪个延迟以内&quot;，deadline miss ratio 直接告诉你&quot;超过给定 deadline 的样本占多少&quot;。</blockquote>
+              </div>
+            </div>
+            <div class="proof-count">
+              <label for="misses">举个例子，1,000 次测试里有多少次超时？</label>
+              <output id="miss-result" for="misses">37 / 1,000 = 3.7%</output>
+              <input type="range" id="misses" min="0" max="1000" step="1" value="37">
+              <small>拖动试算，示例数字不代表实测结果。</small>
+            </div>
+            <button type="button" class="proof-next">← 回看第一问</button>
+          </div>
+            <div class="proof-save">
+              <a download="Second-Mind-answers-zh.md" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/answers-zh.md">保存完整问答和引文 (.md)</a>
+              <small>实录回放，不发起模型调用。行号对应本次演示摘录。</small>
+            </div>
+          </div>
+        </dialog>
+      </section>
+      <section id="devices" class="section shell link-demo" data-sync-key="devices" aria-labelledby="devices-title">
+        <div>
+          <p class="edition">设备连接 · 本地预览</p>
+          <h2 id="devices-title">笔记在电脑，<span>手机接着问</span></h2>
+          <ol>
+            <li>在电脑打开「连接设备」，为当前知识库生成邀请。</li>
+            <li>手机扫码，或在浏览器打开主机地址、输入六位配对码。核对数字后，电脑确认。</li>
+            <li>主机允许 AI 后，在手机、平板或电脑的输入框下选择获准的模型和可用的思考强度。</li>
+          </ol>
+          <p class="bounds">仅在可信局域网或已接通的专用网络内使用。远端只读，无需安装或复制密钥。模型调用使用主机的额度。</p>
+        </div>
+        <figure>
+          <video aria-label="笔记在电脑，手机接着问" width="1536" height="960" controls playsinline preload="none" poster="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/device-link.jpg" src="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/device-link.mp4">
+            <track kind="captions" src="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/device-link-zh.vtt" srclang="zh" label="中文">
+            <a href="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/device-link.mp4">笔记在电脑，手机接着问</a>
+          </video>
+          <figcaption>
+            <div class="device-times interactive">
+              <button type="button" data-device-time="0"><span>00:00</span>配对</button>
+              <button type="button" data-device-time="17.51"><span>00:17</span>选模型</button>
+              <button type="button" data-device-time="21.19"><span>00:21</span>思考强度</button>
+              <button type="button" data-device-time="34.75"><span>00:34</span>换档追问</button>
+              <button type="button" data-device-time="46.84"><span>00:46</span>关闭 AI</button>
+            </div>
+            55 秒双端实录 · 手机尺寸浏览器与 Qwen4-Max。配对后没有倒计时，任一端都能断开。
+          </figcaption>
+        </figure>
+      </section>
+      <section id="inside" class="section shell inside" data-sync-key="inside" aria-labelledby="leaf-name">
+        <div class="leaf-browser">
+          <p class="folio">工作台实景</p>
+          <h2 id="leaf-name">看一看你会用到的界面</h2>
           <div class="stage" data-tabs data-carousel>
             <div class="stage-bar">
               <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Second Mind / 工作区</span>
@@ -76,15 +315,15 @@
                 <h2>引文溯源问答</h2>
                 <p>从回答中的引用，回到支持这句话的笔记。</p><code>review/weekly.md</code>
               </div>
-              <a class="stage-image" data-zoom="qa" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-qa.png"><img src="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-qa.png" width="1440" height="1050" alt="引文溯源问答 · 从回答中的引用，回到支持这句话的笔记。" fetchpriority="high"></a>
+              <a class="stage-image" data-zoom="qa" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-qa.png"><img src="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-qa.png" width="1920" height="1080" alt="引文溯源问答 · 从回答中的引用，回到支持这句话的笔记。" fetchpriority="high"></a>
             </div>
             <div id="stage-execution" class="panel stage-slide" role="tabpanel" aria-labelledby="stage-tab-execution" tabindex="0">
               <div class="slide-copy">
                 <small>02 / 04</small>
                 <h2>学习回顾与覆盖率</h2>
-                <p>展开工具记录，核对读过哪些文件，还有哪些没有读完。</p><code>review/coverage.log</code>
+                <p>查看阅读范围，核对读过哪些文件，还有哪些没有读完。</p><code>review/coverage.log</code>
               </div>
-              <a class="stage-image" data-zoom="execution" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-execution.png"><img src="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-execution.png" width="1440" height="1050" alt="学习回顾与覆盖率 · 展开工具记录，核对读过哪些文件，还有哪些没有读完。"></a>
+              <a class="stage-image" data-zoom="execution" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-execution.png"><img src="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-execution.png" width="1920" height="1080" alt="学习回顾与覆盖率 · 查看阅读范围，核对读过哪些文件，还有哪些没有读完。"></a>
             </div>
             <div id="stage-plan" class="panel stage-slide" role="tabpanel" aria-labelledby="stage-tab-plan" tabindex="0">
               <div class="slide-copy">
@@ -92,7 +331,7 @@
                 <h2>草稿确认与日程</h2>
                 <p>编辑选中的事项，确认后再加入当天的安排。</p><code>drafts/plan.md</code>
               </div>
-              <a class="stage-image" data-zoom="plan" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-plan.png"><img src="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-plan.png" width="1280" height="960" alt="计划草稿 · 编辑选中的事项，确认后再加入当天的安排。"></a>
+              <a class="stage-image" data-zoom="plan" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-plan.png"><img src="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-plan.png" width="1920" height="1080" alt="计划草稿 · 编辑选中的事项，确认后再加入当天的安排。"></a>
             </div>
             <div id="stage-source" class="panel stage-slide" role="tabpanel" aria-labelledby="stage-tab-source" tabindex="0">
               <div class="slide-copy">
@@ -100,28 +339,13 @@
                 <h2>原文行级核验</h2>
                 <p>在上下文中查看标黄的原句，判断结论是否成立。</p><code>vault/research.md</code>
               </div>
-              <a class="stage-image" data-zoom="source" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-source.png"><img src="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-source.png" width="1440" height="1050" alt="原文行级核验 · 在上下文中查看标黄的原句，判断结论是否成立。"></a>
+              <a class="stage-image" data-zoom="source" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-source.png"><img src="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-source.png" width="1920" height="1080" alt="原文行级核验 · 在上下文中查看标黄的原句，判断结论是否成立。"></a>
             </div>
           </div>
         </div>
       </section>
-      <section data-sync-key="trust" aria-label="工作方式" class="trust">
-        <dl class="shell">
-          <div>
-            <dt>Evidence First</dt>
-            <dd>一条引用，定位一行原文。</dd>
-          </div>
-          <div>
-            <dt>Human-in-the-Loop</dt>
-            <dd>先看草稿，确认后才落盘。</dd>
-          </div>
-          <div>
-            <dt>Transparent Agent</dt>
-            <dd>工具有记录，阅读有覆盖统计。</dd>
-          </div>
-        </dl>
-      </section>
       <section id="capabilities" class="section shell" data-sync-key="capabilities" aria-labelledby="capabilities-title">
+        <p class="folio">动手体验</p>
         <h2 id="capabilities-title">亲手核验一次回答</h2>
         <p class="intro">发送预设问题，观察一次真实检索，再沿引文回到笔记。所有操作只在本页回放。</p>
         <article id="qa-replay" class="replay card" aria-labelledby="replay-title">
@@ -288,81 +512,10 @@
           </article>
         </div>
       </section>
-      <section id="demos" class="section shell" data-sync-key="demos" aria-labelledby="demos-title">
-        <h2 id="demos-title">在演示库里，走一遍工作流</h2>
-        <p class="intro">选一个章节，跟着真实产品画面看每一步。</p>
-        <div class="theater" data-tabs>
-          <div class="tablist chapter-list" role="tablist" aria-label="演示章节">
-            <button type="button" role="tab" id="film-tab-hero-overview" aria-controls="film-hero-overview" aria-selected="true" tabindex="0"><strong>全景速览</strong><small>图解预览</small></button>
-            <button type="button" role="tab" id="film-tab-demo-citation" aria-controls="film-demo-citation" aria-selected="false" tabindex="-1"><strong>行级引文溯源</strong><small>图解预览</small></button>
-            <button type="button" role="tab" id="film-tab-demo-review" aria-controls="film-demo-review" aria-selected="false" tabindex="-1"><strong>学习回顾与覆盖率</strong><small>图解预览</small></button>
-            <button type="button" role="tab" id="film-tab-demo-draft-schedule" aria-controls="film-demo-draft-schedule" aria-selected="false" tabindex="-1"><strong>草稿确认与每日安排</strong><small>图解预览</small></button>
-          </div>
-          <div id="film-hero-overview" class="panel chapter" role="tabpanel" aria-labelledby="film-tab-hero-overview" tabindex="0">
-            <div class="theater-screen">
-              <!-- video:hero-overview -->
-              <a href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-qa.png" data-zoom="qa" class="poster"><img src="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-qa.png" width="1440" height="1050" alt="引文溯源问答 · 从回答中的引用，回到支持这句话的笔记。" loading="lazy"></a>
-            </div>
-            <div class="chapter-caption">
-              <strong>全景速览</strong><span class="pending">实机录屏即将就位 · 图解预览</span>
-              <a class="enlarge" data-zoom="qa" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-qa.png">查看大图 ↗</a>
-            </div>
-            <ol class="chapter-steps">
-              <li>提出周回顾问题</li>
-              <li>阅读带来源的回答</li>
-              <li>选择下一步事项</li>
-            </ol>
-          </div>
-          <div id="film-demo-citation" class="panel chapter" role="tabpanel" aria-labelledby="film-tab-demo-citation" tabindex="0">
-            <div class="theater-screen">
-              <!-- video:demo-citation -->
-              <a href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-source.png" data-zoom="source" class="poster"><img src="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-source.png" width="1440" height="1050" alt="原文行级核验 · 在上下文中查看标黄的原句，判断结论是否成立。" loading="lazy"></a>
-            </div>
-            <div class="chapter-caption">
-              <strong>行级引文溯源</strong><span class="pending">实机录屏即将就位 · 图解预览</span>
-              <a class="enlarge" data-zoom="source" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-source.png">查看大图 ↗</a>
-            </div>
-            <ol class="chapter-steps">
-              <li>点开回答中的引用</li>
-              <li>定位黄色原文行</li>
-              <li>对照上下文</li>
-            </ol>
-          </div>
-          <div id="film-demo-review" class="panel chapter" role="tabpanel" aria-labelledby="film-tab-demo-review" tabindex="0">
-            <div class="theater-screen">
-              <!-- video:demo-review -->
-              <a href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-execution.png" data-zoom="execution" class="poster"><img src="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-execution.png" width="1440" height="1050" alt="学习回顾与覆盖率 · 展开工具记录，核对读过哪些文件，还有哪些没有读完。" loading="lazy"></a>
-            </div>
-            <div class="chapter-caption">
-              <strong>学习回顾与覆盖率</strong><span class="pending">实机录屏即将就位 · 图解预览</span>
-              <a class="enlarge" data-zoom="execution" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-execution.png">查看大图 ↗</a>
-            </div>
-            <ol class="chapter-steps">
-              <li>圈定日期范围</li>
-              <li>展开工具日志</li>
-              <li>查看未读记录</li>
-            </ol>
-          </div>
-          <div id="film-demo-draft-schedule" class="panel chapter" role="tabpanel" aria-labelledby="film-tab-demo-draft-schedule" tabindex="0">
-            <div class="theater-screen">
-              <!-- video:demo-draft-schedule -->
-              <a href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-plan.png" data-zoom="plan" class="poster"><img src="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-plan.png" width="1280" height="960" alt="计划草稿 · 编辑选中的事项，确认后再加入当天的安排。" loading="lazy"></a>
-            </div>
-            <div class="chapter-caption">
-              <strong>草稿确认与每日安排</strong><span class="pending">实机录屏即将就位 · 图解预览</span>
-              <a class="enlarge" data-zoom="plan" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-plan.png">查看大图 ↗</a>
-            </div>
-            <ol class="chapter-steps">
-              <li>预览计划草稿</li>
-              <li>勾选并编辑事项</li>
-              <li>确认写入目标日期</li>
-            </ol>
-          </div>
-        </div>
-      </section>
       <section id="screenshots" class="section shell" data-sync-key="screenshots" aria-labelledby="screenshots-title">
-        <h2 id="screenshots-title">真实产品截图</h2>
-        <p class="intro">这些画面来自一次使用公开笔记的 DeepSeek 会话。选择缩略图可查看原尺寸。</p>
+        <p class="folio">真实产品截图</p>
+        <h2 id="screenshots-title">从提问到保存，每一步看得见</h2>
+        <p class="intro">来自本地开发版的实机截图。问答和回顾使用 Qwen4-Max，配置页使用示例数据。点开图片可查看原尺寸。</p>
         <div class="filters interactive" role="group" aria-label="截图分类">
           <button type="button" data-filter="all" aria-pressed="true">全部</button>
           <button type="button" data-filter="read" aria-pressed="false">检索与对话</button>
@@ -371,32 +524,32 @@
         </div>
         <div class="gallery">
           <figure class="shot" data-category="read">
-            <a class="frame frame-qa" data-zoom="qa" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-qa.png"><img src="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-qa.png" width="1440" height="1050" alt="引文溯源问答 · 从回答中的引用，回到支持这句话的笔记。" loading="lazy"></a>
+            <a class="frame frame-qa" data-zoom="qa" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-qa.png"><img src="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-qa.png" width="1920" height="1080" alt="引文溯源问答 · 从回答中的引用，回到支持这句话的笔记。" loading="lazy"></a>
             <figcaption>
               <strong>引文溯源问答</strong><span>从回答中的引用，回到支持这句话的笔记。</span></figcaption>
           </figure>
           <figure class="shot" data-category="read">
-            <a class="frame frame-source" data-zoom="source" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-source.png"><img src="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-source.png" width="1440" height="1050" alt="原文行级核验 · 在上下文中查看标黄的原句，判断结论是否成立。" loading="lazy"></a>
+            <a class="frame frame-source" data-zoom="source" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-source.png"><img src="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-source.png" width="1920" height="1080" alt="原文行级核验 · 在上下文中查看标黄的原句，判断结论是否成立。" loading="lazy"></a>
             <figcaption>
               <strong>原文行级核验</strong><span>在上下文中查看标黄的原句，判断结论是否成立。</span></figcaption>
           </figure>
           <figure class="shot" data-category="read">
-            <a class="frame frame-execution" data-zoom="execution" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-execution.png"><img src="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-execution.png" width="1440" height="1050" alt="学习回顾与覆盖率 · 展开工具记录，核对读过哪些文件，还有哪些没有读完。" loading="lazy"></a>
+            <a class="frame frame-execution" data-zoom="execution" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-execution.png"><img src="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-execution.png" width="1920" height="1080" alt="学习回顾与覆盖率 · 查看阅读范围，核对读过哪些文件，还有哪些没有读完。" loading="lazy"></a>
             <figcaption>
-              <strong>学习回顾与覆盖率</strong><span>展开工具记录，核对读过哪些文件，还有哪些没有读完。</span></figcaption>
+              <strong>学习回顾与覆盖率</strong><span>查看阅读范围，核对读过哪些文件，还有哪些没有读完。</span></figcaption>
           </figure>
           <figure class="shot" data-category="write">
-            <a class="frame frame-diary" data-zoom="diary" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-diary.png"><img src="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-diary.png" width="1280" height="960" alt="日记预览 · 在写入日记之前，检查 Markdown 内容和目标日期。" loading="lazy"></a>
+            <a class="frame frame-diary" data-zoom="diary" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-diary.png"><img src="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-diary.png" width="1920" height="1080" alt="日记预览 · 在写入日记之前，检查 Markdown 内容和目标日期。" loading="lazy"></a>
             <figcaption>
               <strong>日记预览</strong><span>在写入日记之前，检查 Markdown 内容和目标日期。</span></figcaption>
           </figure>
           <figure class="shot" data-category="write">
-            <a class="frame frame-plan" data-zoom="plan" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-plan.png"><img src="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-plan.png" width="1280" height="960" alt="计划草稿 · 编辑选中的事项，确认后再加入当天的安排。" loading="lazy"></a>
+            <a class="frame frame-plan" data-zoom="plan" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-plan.png"><img src="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-plan.png" width="1920" height="1080" alt="计划草稿 · 编辑选中的事项，确认后再加入当天的安排。" loading="lazy"></a>
             <figcaption>
               <strong>计划草稿</strong><span>编辑选中的事项，确认后再加入当天的安排。</span></figcaption>
           </figure>
           <figure class="shot" data-category="write">
-            <a class="frame frame-schedule" data-zoom="schedule" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-schedule.png"><img src="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-schedule.png" width="1280" height="960" alt="每日安排 · 按日期查看从计划草稿确认保存的事项。" loading="lazy"></a>
+            <a class="frame frame-schedule" data-zoom="schedule" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-schedule.png"><img src="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-schedule.png" width="1920" height="1080" alt="每日安排 · 按日期查看从计划草稿确认保存的事项。" loading="lazy"></a>
             <figcaption>
               <strong>每日安排</strong><span>按日期查看从计划草稿确认保存的事项。</span></figcaption>
           </figure>
@@ -406,13 +559,14 @@
               <strong>模型配置</strong><span>选择服务商、填写端点，检查连接并保存。</span></figcaption>
           </figure>
           <figure class="shot" data-category="setup">
-            <a class="frame frame-mobile" data-zoom="mobile" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-mobile.png"><img src="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-mobile.png" width="360" height="800" alt="移动工作区 · 在窄屏上阅读回答、打开来源，继续上一轮对话。" loading="lazy"></a>
+            <a class="frame frame-mobile" data-zoom="mobile" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-mobile.png"><img src="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-mobile.png" width="1080" height="1740" alt="移动工作区 · 在窄屏上阅读回答、打开来源，继续上一轮对话。" loading="lazy"></a>
             <figcaption>
               <strong>移动工作区</strong><span>在窄屏上阅读回答、打开来源，继续上一轮对话。</span></figcaption>
           </figure>
         </div>
       </section>
       <section id="privacy" class="section shell" data-sync-key="privacy" aria-labelledby="privacy-title">
+        <p class="folio">隐私与选择</p>
         <h2 id="privacy-title">自己的密钥，自己的选择</h2>
         <p class="intro">BYOK · 密钥保存在服务端。浏览器只显示是否已配置，服务端向所选供应商发起请求时才附上密钥。</p>
         <div class="provider card" data-tabs>
@@ -452,7 +606,8 @@
         <p class="footnote">外部模型会收到问题、附件和选中的笔记片段；远程 Embedding 服务会收到参与索引的文本。不开启模型也可使用本机关键词检索。 <a class="text-link" href="https://github.com/kygoyuan2004/Second_Mind_PIAGENT_OPTIMIZE/blob/main/docs/data-flow.md">查看数据流 <span aria-hidden="true">↗</span></a></p>
       </section>
       <section id="architecture" class="section shell" data-sync-key="architecture" aria-labelledby="architecture-title">
-        <h2 id="architecture-title">一条有边界的执行链</h2>
+        <p class="folio">工作原理</p>
+        <h2 id="architecture-title">一次提问，数据去了哪里？</h2>
         <p class="intro">从浏览器或桌面应用发起请求，跟着这条线查看认证、检索和写入分别在哪里发生。</p>
         <div class="architecture card">
           <svg viewBox="0 0 780 324" width="780" height="324" role="img" aria-label="客户端经认证访问 Second Mind，检索工具只读所选知识库。外部服务由服务端连接。">
@@ -483,6 +638,7 @@
         </div>
       </section>
       <section id="knowledge-bases" class="section shell" data-sync-key="knowledge-bases" aria-labelledby="knowledge-bases-title">
+        <p class="folio">多库切换</p>
         <h2 id="knowledge-bases-title">多个知识库，各有自己的上下文</h2>
         <p class="intro">切换示例 Vault，看看哪些状态跟着改变。每次检索只使用当前库。</p>
         <div class="vault card" data-tabs>
@@ -562,7 +718,7 @@
       </section>
       <section id="quickstart" class="deploy" data-sync-key="quickstart" aria-labelledby="quickstart-title">
         <div class="shell">
-          <h2 id="quickstart-title">Own Your Mind.</h2>
+          <h2 id="quickstart-title">在自己的设备上运行</h2>
           <div class="install-grid">
             <div>
               <h3>从源码打开演示知识库</h3>
@@ -583,7 +739,7 @@
                 <div class="command-head">
                   <strong>Git · Docker Engine + Compose v2</strong><button type="button" class="copy interactive">复制</button>
                 </div>
-                <pre><code>git clone https://github.com/kygoyuan2004/Second_Mind_PIAGENT_OPTIMIZE.git
+                <pre tabindex="0"><code>git clone https://github.com/kygoyuan2004/Second_Mind_PIAGENT_OPTIMIZE.git
 cd Second_Mind_PIAGENT_OPTIMIZE
 ./install.sh</code></pre>
               </div>
@@ -591,7 +747,7 @@ cd Second_Mind_PIAGENT_OPTIMIZE
                 <div class="command-head">
                   <strong>Git · Docker Desktop</strong><button type="button" class="copy interactive">复制</button>
                 </div>
-                <pre><code>git clone https://github.com/kygoyuan2004/Second_Mind_PIAGENT_OPTIMIZE.git
+                <pre tabindex="0"><code>git clone https://github.com/kygoyuan2004/Second_Mind_PIAGENT_OPTIMIZE.git
 cd Second_Mind_PIAGENT_OPTIMIZE
 ./install.sh</code></pre>
               </div>
@@ -599,7 +755,7 @@ cd Second_Mind_PIAGENT_OPTIMIZE
                 <div class="command-head">
                   <strong>Git · PowerShell + Docker Desktop</strong><button type="button" class="copy interactive">复制</button>
                 </div>
-                <pre><code>git clone https://github.com/kygoyuan2004/Second_Mind_PIAGENT_OPTIMIZE.git
+                <pre tabindex="0"><code>git clone https://github.com/kygoyuan2004/Second_Mind_PIAGENT_OPTIMIZE.git
 cd Second_Mind_PIAGENT_OPTIMIZE
 powershell -ExecutionPolicy Bypass -File .\install.ps1</code></pre>
               </div>
@@ -612,7 +768,8 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1</code></pre>
         </div>
       </section>
       <section id="limits" class="section shell" data-sync-key="limits" aria-labelledby="limits-title">
-        <h2 id="limits-title">适合怎样的书房？</h2>
+        <p class="folio">使用前须知</p>
+        <h2 id="limits-title">适合你吗？</h2>
         <div class="limits-grid">
           <article>
             <h3>设计目标</h3>
@@ -645,7 +802,7 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1</code></pre>
       </section>
     </main>
     <footer class="shell">
-      <a class="brand" href="#main"><span class="mark" aria-hidden="true">SM</span><strong>Second Mind</strong></a>
+      <a class="brand" href="#main"><img class="mark" width="32" height="32" src="/Second_Mind_PIAGENT_OPTIMIZE/favicon.svg" alt="Second Mind" aria-hidden="true"><strong>Second Mind</strong></a>
       <nav aria-label="页脚导航">
         <a class="text-link" href="https://github.com/kygoyuan2004/Second_Mind_PIAGENT_OPTIMIZE">GitHub <span aria-hidden="true">↗</span></a> <a href="https://github.com/kygoyuan2004/Second_Mind_PIAGENT_OPTIMIZE/tree/main/docs">文档</a> <a href="https://github.com/kygoyuan2004/Second_Mind_PIAGENT_OPTIMIZE/blob/main/LICENSE">MIT</a> <a href="/Second_Mind_PIAGENT_OPTIMIZE/en/" hreflang="en" lang="en">EN</a>
       </nav>

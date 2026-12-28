@@ -1,13 +1,13 @@
-# Second Mind Pi for macOS
+# Second Mind for macOS
 
 适用于 macOS 14 或更新版本。在「关于本机」中，Apple 芯片选择 arm64，Intel 处理器选择 x64。两个 DMG 均为开源未公证构建，使用本地 ad-hoc 签名。
 
 1. 从同一版本的 GitHub Release 下载 DMG 和 `SHA256SUMS.txt`。运行 `shasum -a 256 SecondMindPi-*.dmg`，与清单中对应的文件逐字比对。
-2. 打开磁盘映像，把 **Second Mind Pi.app** 拖入「应用程序」。首次打开时，如果系统无法验证开发者，请在「系统设置 → 隐私与安全性」中为这个应用选择「仍要打开」。
+2. 打开磁盘映像，把 **Second Mind.app** 拖入「应用程序」。首次打开时，如果系统无法验证开发者，请在「系统设置 → 隐私与安全性」中为这个应用选择「仍要打开」。
 3. 若已确认来源和哈希，可单独移除这个应用的下载隔离标记。
 
 ```sh
-xattr -dr com.apple.quarantine "/Applications/Second Mind Pi.app"
+xattr -dr com.apple.quarantine "/Applications/Second Mind.app"
 ```
 
 桌面设置位于 `~/Library/Application Support/SecondMindPi`，模型凭据使用 macOS Keychain 保护。可用单独的示例 Vault 试用，选择自己的 Vault 时请避免两版同时写入同一份笔记。

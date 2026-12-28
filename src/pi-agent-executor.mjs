@@ -5,6 +5,7 @@ import { createVaultTools, nativeTool } from './pi-vault-tools.mjs';
 import { isSubagentEligible } from './original/subagent-policy.mjs';
 import { createLearningReviewToolBudget } from './original/learning-review.mjs';
 import { createPiModelAdapter } from './pi-model-adapter.mjs';
+import { readLineCitations } from './pi-line-citations.mjs';
 import { taskSystemPrompt } from './pi-prompts.mjs';
 
 const textOf = (message) => message.content.filter((b) => b.type === 'text').map((b) => b.text).join('');
@@ -76,13 +77,9 @@ export function readScheduler(limit = 6) {
   };
 }
 
-function filtered(text, task) {
-  return text.replace(/〔依据[：:]([^〕\n]*)(?:〕|$)/gu, (marker, id) => task.evidence?.has(id) ? marker : '');
-}
-
 // Hold only a possible partial marker between deltas so an unverified ID
 // never reaches the browser, even when the provider splits it across chunks.
-function answerStream(task, emit) {
+function answerStream(filter, emit) {
   let pending = '';
   return (delta, flush = false) => {
     pending += delta;
@@ -94,7 +91,7 @@ function answerStream(task, emit) {
         if ('〔依据：'.startsWith(tail) || /^〔依据[：:][^〕\n]*$/u.test(tail)) end = open;
       }
     }
-    const safe = filtered(pending.slice(0, end), task);
+    const safe = filter(pending.slice(0, end));
     pending = pending.slice(end);
     if (safe) emit(safe);
   };
@@ -114,7 +111,8 @@ export async function executePiTask(manager, task, conversation, binding) {
   const signal = task.abortController.signal;
   let children = 0;
   const run = async (session, prompt, childRole) => {
-    const vault = await createVaultTools(manager.store, session, { onRetrieval(result) {
+    const citations = readLineCitations(session);
+    const vault = await createVaultTools(manager.store, session, { onRead: citations.remember, onRetrieval(result) {
       manager.emitRetrievalEmbedding(task, result);
       emit('activity', { toolName: 'knowledge_search', stage: 'completed', title: '知识库检索完成', message: '路线 ' + result.route });
     } });
@@ -140,7 +138,7 @@ export async function executePiTask(manager, task, conversation, binding) {
     let turns = 0, last, correction, corrected = false, truncated = false;
     const maxTurns = childRole ? 12 : task.taskMode.maxTurns;
     const review = !childRole && task.learningReview;
-    const output = answerStream(session, (s) => manager.emitAnswerText(task, s));
+    const output = answerStream(citations.filter, (s) => manager.emitAnswerText(task, s));
     let streamed = false;
     let thinkingAnnounced = false;
     const reminders = new WeakMap();
@@ -214,21 +212,31 @@ export async function executePiTask(manager, task, conversation, binding) {
         output(delta.delta);
       }
       if (event.type === 'tool_execution_start' || event.type === 'tool_execution_end') {
-        emit('activity', { toolName: event.toolName, title: (childRole ? childRole + ' · ' : '') + event.toolName,
-          stage: event.type === 'tool_execution_start' ? 'running' : 'completed',
-          message: event.isError ? '工具调用未成功，可调整参数重试。' : '只读工具调用' });
+        const reading = event.toolName === 'read_note_lines';
+        const finished = event.type === 'tool_execution_end';
+        const details = finished && reading && !event.isError ? event.result?.details : null;
+        const range = details?.readRange;
+        const title = reading ? finished && range ? '已读笔记原文' : '查阅笔记' : event.toolName;
+        emit('activity', { toolName: event.toolName, title: (childRole ? childRole + ' · ' : '') + title,
+          stage: finished ? 'completed' : 'running',
+          message: event.isError ? '工具调用未成功，可调整参数重试。'
+            : range ? details.path + ' · 第 ' + range.join(' 至 ') + ' 行' : '只读工具调用' });
       }
     }, signal, adapter.stream);
     signal.throwIfAborted();
     if (!last || ['error', 'aborted'].includes(last.stopReason)) throw adapter.failure();
     if (truncated || last.stopReason === 'length') throw Object.assign(Error('已达到轮数或输出上限。'), { code: 'SDK_TURN_LIMIT' });
-    let answer = filtered(textOf(last), session);
+    let answer = citations.filter(textOf(last));
     if (review) {
       const c = session.coverage.snapshot();
       answer += '\n\n阅读覆盖：候选 ' + c.candidateCount + '，完整 ' + c.fullReadCount + '，部分 ' + c.partialReadCount +
         '，未读 ' + c.unreadCount + '，失败 ' + c.failedCount + '。';
     }
     if (!childRole) output(streamed ? '' : answer, true);
+    if (!childRole && citations.missing()) {
+      emit('warning', { title: '有引文未通过核对', key: 'citation',
+        message: '有 ' + citations.missing() + ' 个引用标记无法在本轮已读内容中定位，已略去。可追问具体原文。' });
+    }
     return { answer, turns };
   };
   try {

@@ -131,7 +131,8 @@ function normalizeBranding(value, defaults = {}) {
   const input = value === undefined ? {} : assertObject(value, 'branding');
   rejectUnknownKeys(input, new Set(['appName', 'vaultLabel']), 'branding');
   return {
-    appName: displayName(input.appName, 'branding.appName', defaults.appName || 'Second Mind'),
+    appName: displayName(input.appName, 'branding.appName', defaults.appName || 'Second Mind')
+      .replace(/^Second Mind Pi$/i, 'Second Mind'),
     vaultLabel: displayName(input.vaultLabel, 'branding.vaultLabel', defaults.vaultLabel || '知识库'),
   };
 }

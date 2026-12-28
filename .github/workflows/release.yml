@@ -79,5 +79,5 @@ jobs:
             grep -Fx true "$RUNNER_TEMP/draft-status"
             gh release upload "$tag" verified/* --clobber
           else
-            gh release create "$tag" verified/* --draft --verify-tag --title "Second Mind Pi $tag" --notes-file "docs/release-notes-${tag#v}.md"
+            gh release create "$tag" verified/* --draft --verify-tag --title "Second Mind $tag" --notes-file "docs/release-notes-${tag#v}.md"
           fi

@@ -1,5 +1,6 @@
 {
   "name": "second-mind-pi",
+  "desktopName": "second-mind-pi.desktop",
   "version": "0.3.0",
   "description": "Self-hosted Obsidian knowledge workspace powered by Pi Agent Core",
   "type": "module",
@@ -14,6 +15,7 @@
     "check": "node scripts/check.mjs",
     "site:build": "node scripts/site-build.mjs",
     "site:check": "node scripts/site-check.mjs",
+    "demo:review": "node scripts/demo-review.mjs",
     "docs:screenshots": "node scripts/capture-screenshots.mjs",
     "test": "node scripts/run-tests.mjs",
     "test:coverage": "node scripts/run-tests.mjs --experimental-test-coverage",
@@ -41,7 +43,9 @@
     "dompurify": "3.4.18",
     "katex": "0.18.10",
     "marked": "18.0.7",
-    "re2js": "2.10.0"
+    "qrcode-generator": "2.0.4",
+    "re2js": "2.10.0",
+    "tweetnacl": "1.0.3"
   },
   "devDependencies": {
     "@playwright/test": "1.63.0",
@@ -50,6 +54,6 @@
     "html-validate": "11.13.0"
   },
   "main": "desktop/main.mjs",
-  "productName": "Second Mind Pi",
+  "productName": "Second Mind",
   "homepage": "https://github.com/kygoyuan2004/Second_Mind_PIAGENT_OPTIMIZE"
 }

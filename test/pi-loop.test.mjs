@@ -336,3 +336,89 @@ test('official model metadata maps high effort onto each protocol’s wire reque
     }
   }
 });
+
+test('Pi converts only exact, in-scope line markers to ordinary clickable citations', async (t) => {
+  const f = await fixture(t);
+  const endpoint = await localModel(t, (body, req, n) => {
+    if (n === 1) return completion('', [['read_note_lines', { path: 'Note.md', startLine: 2, limit: 2 }]]);
+    return completion(['已读', '〔依', '据：Note.', 'md#', '3〕', '〔依据：Note.md#4〕', '〔依据：Other.md#3〕',
+      '〔依据：Note.md#01〕', '〔依据：Note.md#2']);
+  });
+  await run(f, binding(endpoint.url + '/v1'));
+  const text = f.events.filter(e => e.type === 'text').map(e => e.data.text).join('');
+  assert.match(text, /^已读〔依据：[a-f0-9]{16}〕$/u);
+  assert.deepEqual([...f.task.evidence.values()], [
+    { path: 'Note.md', line: 3, quote: 'second', headings: [], basis: 'read' },
+  ]);
+  assert.ok(f.events.some(e => e.type === 'activity' && e.data.message === 'Note.md · 第 2 至 3 行'));
+  assert.ok(f.events.some(e => e.type === 'warning' && e.data.key === 'citation'));
+});
+
+test('Pi can cite an exact retrieved line in a follow-up without presenting it as a full read', async (t) => {
+  const f = await fixture(t);
+  f.task.evidence = new Map([['1111111111111111', { path: '课 程.md', line: 8, quote: '一句\n另一句', headings: ['进度'] }]]);
+  const endpoint = await localModel(t, () => completion(['有记录〔依据：课 程.md#9〕', '〔依据：课 程.md#10〕']));
+  await run(f, binding(endpoint.url + '/v1'));
+  const text = f.events.filter(e => e.type === 'text').map(e => e.data.text).join('');
+  assert.match(text, /^有记录〔依据：[a-f0-9]{16}〕$/u);
+  assert.deepEqual(f.task.evidence.get(text.slice(-17, -1)), {
+    path: '课 程.md', line: 9, quote: '另一句', headings: ['进度'], basis: 'retrieval',
+  });
+});
+
+test('a new read drops stale line aliases and ignores old search excerpts from the same note', async (t) => {
+  const f = await fixture(t);
+  f.task.evidence = new Map([['1111111111111111', { path: 'Note.md', line: 4, quote: 'old text', headings: [] }]]);
+  const endpoint = await localModel(t, async (body, req, n) => {
+    if (n === 1) return completion('', [['read_note_lines', { path: 'Note.md', startLine: 3, limit: 1 }]]);
+    if (n === 2) {
+      await fs.writeFile(path.join(f.root, 'Note.md'), '# Changed\nnew line\nreplaced\nended');
+      return completion('', [['read_note_lines', { path: 'Note.md', startLine: 2, limit: 1 }]]);
+    }
+    return completion(['〔依据：Note.md#2〕', '〔依据：Note.md#3〕', '〔依据：Note.md#4〕']);
+  });
+  await run(f, binding(endpoint.url + '/v1'));
+  const text = f.events.filter(e => e.type === 'text').map(e => e.data.text).join('');
+  assert.match(text, /^〔依据：[a-f0-9]{16}〕$/u);
+  assert.equal(f.task.evidence.get(text.slice(-17, -1)).quote, 'new line');
+});
+
+test('one verified read accepts consecutive lines split across streaming chunks', async t => {
+  const f = await fixture(t);
+  await fs.writeFile(path.join(f.root, 'Note.md'), '# Example\nfirst\n  second\nthird\nlast');
+  const endpoint = await localModel(t, (body, req, n) => {
+    if (n === 1) return completion('', [['read_note_lines', { path: 'Note.md', startLine: 2, limit: 3 }]]);
+    return completion(['A〔依据：Note.md#2,', '3,4〕B〔依据：Note.md#2-4〕',
+      'C〔依据：Note.md#2， 3〕', '〔依据：Note.md#1-4〕', '〔依据：Note.md#2,4〕',
+      '〔依据：Note.md#4-2〕', '〔依据：Note.md#2,3,4,5〕', '〔依据：Note.md#2,2〕',
+      '〔依据：Note.md#2-1000000〕', '〔依据：Note.md#2-2〕']);
+  });
+  await run(f, binding(endpoint.url + '/v1'));
+  const text = f.events.filter(e => e.type === 'text').map(e => e.data.text).join('');
+  assert.match(text, /^A〔依据：([a-f0-9]{16})〕B〔依据：\1〕C〔依据：[a-f0-9]{16}〕$/u);
+  assert.deepEqual([...f.task.evidence.values()], [
+    { path: 'Note.md', line: 2, quote: 'first\n  second\nthird', headings: [], basis: 'read' },
+    { path: 'Note.md', line: 2, quote: 'first\n  second', headings: [], basis: 'read' },
+  ]);
+  assert.ok(f.events.some(e => e.type === 'warning' && e.data.key === 'citation'));
+});
+
+test('grouped citations never stitch together retrieval hits, separate reads, or old versions', async t => {
+  const f = await fixture(t);
+  f.task.evidence = new Map([['1111111111111111', { path: 'Other.md', line: 1, quote: 'one\ntwo', headings: [] }]]);
+  const endpoint = await localModel(t, async (body, req, n) => {
+    if (n === 1) return completion('', [['read_note_lines', { path: 'Note.md', startLine: 2, limit: 2 }]]);
+    if (n === 2) {
+      await fs.writeFile(path.join(f.root, 'Note.md'), '# Changed\nother\nnew\nend\nmore');
+      return completion('', [['read_note_lines', { path: 'Note.md', startLine: 4, limit: 1 }]]);
+    }
+    if (n === 3) return completion('', [['read_note_lines', { path: 'Note.md', startLine: 5, limit: 1 }]]);
+    return completion(['No join〔依据：Note.md#2-3〕', '〔依据：Note.md#3,4〕',
+      '〔依据：Note.md#4-5〕', '〔依据：Other.md#1-2〕']);
+  });
+  await run(f, binding(endpoint.url + '/v1'));
+  const text = f.events.filter(e => e.type === 'text').map(e => e.data.text).join('');
+  assert.equal(text, 'No join');
+  assert.equal(f.task.evidence.size, 1);
+  assert.ok(f.events.some(e => e.type === 'warning' && e.data.key === 'citation'));
+});

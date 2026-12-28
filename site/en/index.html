@@ -20,8 +20,8 @@
     <meta property="og:image:alt" content="Second Mind source-grounded question and answer workspace">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7f4">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121b22">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f9fc">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a1527">
     <link rel="icon" href="/Second_Mind_PIAGENT_OPTIMIZE/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/Second_Mind_PIAGENT_OPTIMIZE/styles.css">
     <script src="/Second_Mind_PIAGENT_OPTIMIZE/site.js" defer></script>
@@ -29,8 +29,8 @@
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>
     <header>
-      <nav class="shell nav" aria-label="Main navigation">
-        <a class="brand" href="/Second_Mind_PIAGENT_OPTIMIZE/en/"><span class="mark" aria-hidden="true">SM</span><strong>Second Mind</strong><small>Pi Agent</small></a>
+      <nav class="shell nav front-nav" aria-label="Main navigation">
+        <a class="brand" href="/Second_Mind_PIAGENT_OPTIMIZE/en/"><img class="mark" width="32" height="32" src="/Second_Mind_PIAGENT_OPTIMIZE/favicon.svg" alt="Second Mind" aria-hidden="true"><strong>Second Mind</strong></a>
         <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu <span aria-hidden="true">☰</span></button>
         <div class="nav-links" id="nav-links">
           <a href="#capabilities">Workflows</a>
@@ -43,21 +43,260 @@
       </nav>
     </header>
     <main id="main">
-      <section id="hero" class="hero" data-sync-key="hero" aria-labelledby="hero-title">
+      <section id="hero" class="hero front" data-sync-key="hero" aria-labelledby="hero-title">
         <div class="shell">
-          <div class="hero-spread">
-            <div>
-              <p class="release-line">
-                <span>Pi Agent</span> · <span class="release-context">Self-hosted Obsidian workspace</span></p>
-              <h1 id="hero-title">Your notes.<br><mark>Verifiable</mark> answers.</h1>
-              <p class="lede">Ask your Obsidian Vault a question. Trace the answer to the exact line, review your week, and decide what belongs in tomorrow’s plan.</p>
+          <div class="front-spread">
+            <div class="front-copy">
+              <p class="front-line">Your Obsidian workspace</p>
+              <h1 id="hero-title">Ask your notes.<br><span>Check the line.</span></h1>
+              <p class="front-lede">Ask across your notes, then follow the citation back to the original line. Save a passage for review or make a plan for tomorrow.</p>
               <div class="actions">
-                <a class="button primary" href="#quickstart">Run from source or with Docker ↓</a> <a class="button" href="https://github.com/kygoyuan2004/Second_Mind_PIAGENT_OPTIMIZE">Source on GitHub <span aria-hidden="true">↗</span></a>
+                <a class="button try-now" href="#capabilities">Try a question <span aria-hidden="true">→</span></a>
+              <a class="button primary" href="#quickstart">Self-host</a>
               </div>
-              <p class="platforms">Windows / Linux desktop · Docker Web · BYOK</p>
+              <p class="front-small">No installation required for the recorded trial.</p>
             </div>
-            <img class="evidence-drawing" src="/Second_Mind_PIAGENT_OPTIMIZE/evidence.svg" width="580" height="350" alt="An annotated stack of Markdown notes with citation [1] pointing to line 5">
+            <div class="tour-preview">
+              <a class="tour-cover" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/full-tour.mp4" data-tour="0" aria-haspopup="dialog">
+                <img width="1620" height="1040" fetchpriority="high" src="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/tour-cover-en.jpg" alt="A question about a 1% timeout rate, with a link to line 15 of the original note.">
+                <span class="tour-play"><i aria-hidden="true"></i>Watch the full tour <time datetime="PT168S">02:48</time></span>
+              </a>
+              <div class="tour-under">
+                <span>Preview build · Mandarin voice · English captions</span>
+                <a class="watch-quick" href="#film-quick-look" data-quick-tab><i aria-hidden="true"></i>Watch 20 seconds</a>
+              </div>
+            </div>
           </div>
+          <nav class="tour-row" aria-label="Full tour chapters">
+            <div class="tour-label">
+              <strong>Chapters</strong>
+              <a download href="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/full-tour.mp4">Download ↓</a>
+            </div>
+            <div class="tour-chapters">
+              <a href="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/full-tour.mp4#t=0" data-tour="0" aria-label="Play 00:00 Find a note" aria-haspopup="dialog"><time datetime="PT0S">00:00</time><span>Search</span></a>
+              <a href="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/full-tour.mp4#t=18" data-tour="18" aria-label="Play 00:18 Ask AI" aria-haspopup="dialog"><time datetime="PT18S">00:18</time><span>Ask AI</span></a>
+              <a href="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/full-tour.mp4#t=36" data-tour="36" aria-label="Play 00:36 Check the source" aria-haspopup="dialog"><time datetime="PT36S">00:36</time><span>Citations</span></a>
+              <a href="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/full-tour.mp4#t=55" data-tour="55" aria-label="Play 00:55 My Review" aria-haspopup="dialog"><time datetime="PT55S">00:55</time><span>My notes</span></a>
+              <a href="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/full-tour.mp4#t=72" data-tour="72" aria-label="Play 01:12 Weekly review" aria-haspopup="dialog"><time datetime="PT72S">01:12</time><span>Review</span></a>
+              <a href="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/full-tour.mp4#t=90" data-tour="90" aria-label="Play 01:30 Plan tomorrow" aria-haspopup="dialog"><time datetime="PT90S">01:30</time><span>Plan</span></a>
+              <a href="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/full-tour.mp4#t=108" data-tour="108" aria-label="Play 01:48 Capture &amp; journal" aria-haspopup="dialog"><time datetime="PT108S">01:48</time><span>Journal</span></a>
+              <a href="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/full-tour.mp4#t=126" data-tour="126" aria-label="Play 02:06 Video notes" aria-haspopup="dialog"><time datetime="PT126S">02:06</time><span>Video</span></a>
+              <a href="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/full-tour.mp4#t=144" data-tour="144" aria-label="Play 02:24 Connect a phone" aria-haspopup="dialog"><time datetime="PT144S">02:24</time><span>Phone</span></a>
+            </div>
+          </nav>
+        </div>
+        <dialog id="tour-player" aria-labelledby="tour-name">
+          <div class="tour-head">
+            <div><strong id="tour-name">The complete tour</strong><span id="tour-current"></span></div>
+            <button type="button" class="tour-close" autofocus>Close <span aria-hidden="true">×</span></button>
+          </div>
+          <div class="tour-layout">
+            <video controls playsinline preload="none" width="1536" height="960" id="tour-video" aria-label="Second Mind complete tour" poster="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/full-tour.jpg">
+              <source src="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/full-tour.mp4" type="video/mp4">
+              <track kind="captions" label="English" srclang="en" src="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/full-tour-en.vtt" default>
+              <track kind="captions" label="中文" srclang="zh" src="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/full-tour-zh.vtt">
+              <a href="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/full-tour.mp4">Open MP4</a>
+            </video>
+            <div class="tour-list" role="group" aria-label="Jump to a chapter">
+              <button type="button" data-moment="0" aria-controls="tour-video"><span>Find a note</span><time datetime="PT0S">00:00</time></button>
+              <button type="button" data-moment="18" aria-controls="tour-video"><span>Ask AI</span><time datetime="PT18S">00:18</time></button>
+              <button type="button" data-moment="36" aria-controls="tour-video"><span>Check the source</span><time datetime="PT36S">00:36</time></button>
+              <button type="button" data-moment="55" aria-controls="tour-video"><span>My Review</span><time datetime="PT55S">00:55</time></button>
+              <button type="button" data-moment="72" aria-controls="tour-video"><span>Weekly review</span><time datetime="PT72S">01:12</time></button>
+              <button type="button" data-moment="90" aria-controls="tour-video"><span>Plan tomorrow</span><time datetime="PT90S">01:30</time></button>
+              <button type="button" data-moment="108" aria-controls="tour-video"><span>Capture &amp; journal</span><time datetime="PT108S">01:48</time></button>
+              <button type="button" data-moment="126" aria-controls="tour-video"><span>Video notes</span><time datetime="PT126S">02:06</time></button>
+              <button type="button" data-moment="144" aria-controls="tour-video"><span>Connect a phone</span><time datetime="PT144S">02:24</time></button>
+            </div>
+          </div>
+          <div class="tour-foot">
+            <p>Excerpts from 50 notes. Qwen4-Max in a preview build. Waits shortened. Simulated mobile browser, synthetic Mandarin narration.</p>
+            <a href="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/full-tour.mp4" download>Download MP4 ↓</a>
+          </div>
+        </dialog>
+      </section>
+
+      <section id="demos" class="section shell" data-sync-key="demos" aria-labelledby="demos-title">
+        <h2 id="demos-title">Trace an answer back to the source</h2>
+        <p class="intro">Watch Qwen4-Max work with excerpts from 50 notes. Development build, edited for time. The app and notes are in Chinese.</p>
+        <div class="theater" data-tabs>
+          <div class="tablist chapter-list" role="tablist" aria-label="Recordings">
+            <button type="button" role="tab" id="film-tab-hero-overview" aria-controls="film-hero-overview" aria-selected="true" tabindex="0"><strong>Ask and verify</strong><small>0:45</small></button>
+            <button type="button" role="tab" id="film-tab-quick-look" aria-controls="film-quick-look" aria-selected="false" tabindex="-1"><strong>Ask from your phone</strong><small>0:20</small></button>
+            <button type="button" role="tab" id="film-tab-demo-citation" aria-controls="film-demo-citation" aria-selected="false" tabindex="-1"><strong>Save a passage</strong><small>0:36</small></button>
+            <button type="button" role="tab" id="film-tab-demo-review" aria-controls="film-demo-review" aria-selected="false" tabindex="-1"><strong>What did AI read?</strong><small>0:27</small></button>
+            <button type="button" role="tab" id="film-tab-demo-draft-schedule" aria-controls="film-demo-draft-schedule" aria-selected="false" tabindex="-1"><strong>Edit a study plan</strong><small>0:31</small></button>
+            <button type="button" role="tab" id="film-tab-demo-video-notes" aria-controls="film-demo-video-notes" aria-selected="false" tabindex="-1"><strong>Check a video note</strong><small>0:38</small></button>
+          </div>
+          <div id="film-hero-overview" class="panel chapter" role="tabpanel" aria-labelledby="film-tab-hero-overview" tabindex="0">
+            <div class="theater-screen">
+              <video controls playsinline preload="none" width="1536" height="960" poster="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/hero-overview-en.jpg" src="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/hero-overview-en.mp4" aria-label="English questions · Verify P99">
+                <track kind="captions" src="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/hero-overview-en.vtt" srclang="en" label="English">
+                <a href="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/hero-overview-en.mp4">English questions · Verify P99</a>
+              </video>
+            </div>
+            <div class="chapter-caption">
+              <strong>English questions · Verify P99</strong>
+              <a class="enlarge" download href="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/hero-overview-en.mp4">Download ↓</a>
+            </div>
+            <button type="button" class="interactive open-proof" aria-haspopup="dialog" aria-controls="proof-dialog">Check the citations yourself <span aria-hidden="true">↗</span></button>
+            <ol class="chapter-steps"><li>Ask about P99</li><li>Check two citations</li><li>Export</li></ol>
+          </div>
+          <div id="film-quick-look" class="panel chapter" role="tabpanel" aria-labelledby="film-tab-quick-look" tabindex="0">
+            <div class="theater-screen">
+              <video controls playsinline preload="none" width="1536" height="960" poster="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/quick-look.jpg" src="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/quick-look.mp4" aria-label="Ask from your phone">
+                <track kind="captions" src="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/quick-look-en.vtt" srclang="en" label="English" default>
+                <a href="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/quick-look.mp4">Ask from your phone</a>
+              </video>
+            </div>
+            <div class="chapter-caption">
+              <strong>Ask from your phone</strong>
+              <a class="enlarge" download href="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/quick-look.mp4">Download ↓</a>
+            </div>
+            <ol class="chapter-steps"><li>Choose a model</li><li>Set reasoning</li><li>Check the formula</li></ol>
+          </div>
+          <div id="film-demo-citation" class="panel chapter" role="tabpanel" aria-labelledby="film-tab-demo-citation" tabindex="0">
+            <div class="theater-screen">
+              <video controls playsinline preload="none" width="1536" height="960" poster="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/demo-citation.jpg" src="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/demo-citation.mp4" aria-label="Save a passage">
+                <track kind="captions" src="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/demo-citation-en.vtt" srclang="en" label="English" default>
+                <a href="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/demo-citation.mp4">Save a passage</a>
+              </video>
+            </div>
+            <div class="chapter-caption">
+              <strong>Save a passage</strong>
+              <a class="enlarge" download href="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/demo-citation.mp4">Download ↓</a>
+            </div>
+            <ol class="chapter-steps"><li>Open line 7</li><li>Add a note</li><li>Verify and export</li></ol>
+          </div>
+          <div id="film-demo-review" class="panel chapter" role="tabpanel" aria-labelledby="film-tab-demo-review" tabindex="0">
+            <div class="theater-screen">
+              <video controls playsinline preload="none" width="1536" height="960" poster="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/demo-review.jpg" src="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/demo-review.mp4" aria-label="What did AI read?">
+                <track kind="captions" src="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/demo-review-en.vtt" srclang="en" label="English" default>
+                <a href="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/demo-review.mp4">What did AI read?</a>
+              </video>
+            </div>
+            <div class="chapter-caption">
+              <strong>What did AI read?</strong>
+              <a class="enlarge" download href="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/demo-review.mp4">Download ↓</a>
+            </div>
+            <ol class="chapter-steps"><li>Pick a scope</li><li>Open the log</li><li>Check coverage</li></ol>
+          </div>
+          <div id="film-demo-draft-schedule" class="panel chapter" role="tabpanel" aria-labelledby="film-tab-demo-draft-schedule" tabindex="0">
+            <div class="theater-screen">
+              <video controls playsinline preload="none" width="1536" height="960" poster="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/demo-draft-schedule.jpg" src="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/demo-draft-schedule.mp4" aria-label="Edit a study plan">
+                <track kind="captions" src="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/demo-draft-schedule-en.vtt" srclang="en" label="English" default>
+                <a href="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/demo-draft-schedule.mp4">Edit a study plan</a>
+              </video>
+            </div>
+            <div class="chapter-caption">
+              <strong>Edit a study plan</strong>
+              <a class="enlarge" download href="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/demo-draft-schedule.mp4">Download ↓</a>
+            </div>
+            <ol class="chapter-steps"><li>Open the draft</li><li>Rename a task</li><li>Check the calendar</li></ol>
+          </div>
+          <div id="film-demo-video-notes" class="panel chapter" role="tabpanel" aria-labelledby="film-tab-demo-video-notes" tabindex="0">
+            <div class="theater-screen">
+              <video controls playsinline preload="none" width="1536" height="960" poster="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/demo-video-notes.jpg" src="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/demo-video-notes.mp4" aria-label="Check a video note">
+                <track kind="captions" src="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/demo-video-notes-en.vtt" srclang="en" label="English" default>
+                <a href="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/demo-video-notes.mp4">Check a video note</a>
+              </video>
+            </div>
+            <div class="chapter-caption">
+              <strong>Check a video note</strong>
+              <a class="enlarge" download href="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/demo-video-notes.mp4">Download ↓</a>
+            </div>
+            <ol class="chapter-steps"><li>Add a clip</li><li>Enlarge the frame</li><li>Save the note</li></ol>
+          </div>
+        </div>
+        <dialog id="proof-dialog" aria-labelledby="proof-name">
+          <div class="proof-head">
+            <h2 id="proof-name">Two questions from the film</h2>
+            <button type="button" class="proof-close" autofocus>Close</button>
+          </div>
+          <div class="proof-scroll">
+          <div class="proof-turn">
+            <p class="proof-prompt">My P99 latency is 1.451 ms. Does that mean only 1% of requests miss a 1 ms deadline? Please answer in two sentences in English.</p>
+            <p class="proof-model">Qwen4-Max  ·  Excerpt</p>
+            <p class="proof-answer">No. A P99 of 1.451 ms only means 99% of measured host-side latencies are at or below 1.451 ms, which already exceeds your 1 ms deadline and does not imply &quot;only 1% of requests exceed 1 ms&quot;.</p>
+            <div class="proof-refs">
+              <span>Check a line</span><button type="button" data-inspect="9" aria-controls="passage-9" aria-pressed="true"><b>1</b>Line 9</button><button type="button" data-inspect="15" aria-controls="passage-15" aria-pressed="false"><b>2</b>Line 15</button>
+            </div>
+            <div class="proof-lines" aria-live="polite" aria-atomic="true">
+              <div id="passage-9" class="proof-quote">
+                <span>P50、P95 与 P99.md · Line 9</span>
+                <blockquote lang="zh-CN">表示 host 侧测量到的端到端 / host timing（具体覆盖范围取决于 notebook 如何计时）有 99% 不超过 <mark>1.451 ms</mark>。</blockquote>
+              </div>
+              <div id="passage-15" class="proof-quote" hidden>
+                <span>P50、P95 与 P99.md · Line 15</span>
+                <blockquote lang="zh-CN">并不能推出&quot;<mark>只有 1% 超过 1 ms</mark>&quot;。</blockquote>
+              </div>
+            </div>
+            <button type="button" class="proof-next">Follow up on the miss rate →</button>
+          </div>
+          <div class="proof-turn" hidden>
+            <p class="proof-prompt">If 37 of 1,000 requests took longer than 1 ms, what was the timeout rate? One sentence in English, please.</p>
+            <p class="proof-model">Qwen4-Max  ·  Excerpt</p>
+            <p class="proof-answer">The timeout rate (deadline miss ratio) was 37/1,000 = 3.7%, since it is defined as the fraction of all inference latency samples that exceed the deadline, counted directly from raw samples rather than inferred from percentiles.</p>
+            <div class="proof-refs">
+              <span>Check a line</span><button type="button" data-inspect="17" aria-controls="passage-17" aria-pressed="true"><b>1</b>Line 17</button><button type="button" data-inspect="27" aria-controls="passage-27" aria-pressed="false"><b>2</b>Line 27</button>
+            </div>
+            <div class="proof-lines" aria-live="polite" aria-atomic="true">
+              <div id="passage-17" class="proof-quote">
+                <span>P50、P95 与 P99.md · Line 17</span>
+                <blockquote lang="zh-CN">到底有多少样本超过 1.000 ms，必须直接从<mark>原始样本计算</mark>：</blockquote>
+              </div>
+              <div id="passage-27" class="proof-quote" hidden>
+                <span>P50、P95 与 P99.md · Line 27</span>
+                <blockquote lang="zh-CN">即所有推理延迟样本中<mark>超过 deadline 的样本占比</mark>。它和分位数是互补的：分位数告诉你&quot;99% 的样本落在哪个延迟以内&quot;，deadline miss ratio 直接告诉你&quot;超过给定 deadline 的样本占多少&quot;。</blockquote>
+              </div>
+            </div>
+            <div class="proof-count">
+              <label for="misses">For example, how many missed the deadline out of 1,000?</label>
+              <output id="miss-result" for="misses">37 / 1,000 = 3.7%</output>
+              <input type="range" id="misses" min="0" max="1000" step="1" value="37">
+              <small>Move the slider to try sample counts, independent of the recorded data.</small>
+            </div>
+            <button type="button" class="proof-next">← Back to the first question</button>
+          </div>
+            <div class="proof-save">
+              <a download="Second-Mind-answers-en.md" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/answers-en.md">Save both answers and citations (.md)</a>
+              <small>Recorded session. No live AI call. Line numbers refer to the demo excerpts.</small>
+            </div>
+          </div>
+        </dialog>
+      </section>
+      <section id="devices" class="section shell link-demo" data-sync-key="devices" aria-labelledby="devices-title">
+        <div>
+          <p class="edition">Device pairing · Local preview</p>
+          <h2 id="devices-title">Ask your notes from another device</h2>
+          <ol>
+            <li>Choose a library on the host and open Connect devices.</li>
+            <li>Scan the QR code or enter the host address and six-digit code. Check the numbers and approve on the host.</li>
+            <li>Once AI is allowed, pick a permitted model and an available reasoning level below the prompt on your phone, tablet or computer.</li>
+          </ol>
+          <p class="bounds">Use a trusted LAN or an existing private network. Access is read-only. No app or API key is needed on the guest. AI uses the host’s quota.</p>
+        </div>
+        <figure>
+          <video aria-label="Ask your notes from another device" width="1536" height="960" controls playsinline preload="none" poster="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/device-link.jpg" src="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/device-link.mp4">
+            <track kind="captions" src="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/device-link-en.vtt" srclang="en" label="English" default>
+            <a href="/Second_Mind_PIAGENT_OPTIMIZE/assets/videos/device-link.mp4">Ask your notes from another device</a>
+          </video>
+          <figcaption>
+            <div class="device-times interactive">
+              <button type="button" data-device-time="0"><span>00:00</span>Pair</button>
+              <button type="button" data-device-time="17.51"><span>00:17</span>Model</button>
+              <button type="button" data-device-time="21.19"><span>00:21</span>Reasoning</button>
+              <button type="button" data-device-time="34.75"><span>00:34</span>Follow up</button>
+              <button type="button" data-device-time="46.84"><span>00:46</span>Disable AI</button>
+            </div>
+            55 seconds · Mobile viewport with Qwen4-Max. Once paired, either side can end sharing at any time.
+          </figcaption>
+        </figure>
+      </section>
+      <section id="inside" class="section shell inside" data-sync-key="inside" aria-labelledby="leaf-name">
+        <div class="leaf-browser">
+          <p class="folio">Inside the workspace</p>
+          <h2 id="leaf-name">Explore the workspace</h2>
           <div class="stage" data-tabs data-carousel>
             <div class="stage-bar">
               <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Second Mind / Workspace</span>
@@ -76,15 +315,15 @@
                 <h2>Answers with citations</h2>
                 <p>Follow a citation from the answer to the note behind it.</p><code>review/weekly.md</code>
               </div>
-              <a class="stage-image" data-zoom="qa" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-qa.png"><img src="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-qa.png" width="1440" height="1050" alt="Answers with citations · Follow a citation from the answer to the note behind it." fetchpriority="high"></a>
+              <a class="stage-image" data-zoom="qa" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-qa.png"><img src="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-qa.png" width="1920" height="1080" alt="Answers with citations · Follow a citation from the answer to the note behind it." fetchpriority="high"></a>
             </div>
             <div id="stage-execution" class="panel stage-slide" role="tabpanel" aria-labelledby="stage-tab-execution" tabindex="0">
               <div class="slide-copy">
                 <small>02 / 04</small>
                 <h2>Review and coverage</h2>
-                <p>Inspect the tool calls to see which files were read and where coverage ends.</p><code>review/coverage.log</code>
+                <p>Check how many files were read and where coverage ends.</p><code>review/coverage.log</code>
               </div>
-              <a class="stage-image" data-zoom="execution" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-execution.png"><img src="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-execution.png" width="1440" height="1050" alt="Review and coverage · Inspect the tool calls to see which files were read and where coverage ends."></a>
+              <a class="stage-image" data-zoom="execution" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-execution.png"><img src="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-execution.png" width="1920" height="1080" alt="Review and coverage · Check how many files were read and where coverage ends."></a>
             </div>
             <div id="stage-plan" class="panel stage-slide" role="tabpanel" aria-labelledby="stage-tab-plan" tabindex="0">
               <div class="slide-copy">
@@ -92,7 +331,7 @@
                 <h2>Draft to schedule</h2>
                 <p>Edit the items you want to keep, then add them to the day’s schedule.</p><code>drafts/plan.md</code>
               </div>
-              <a class="stage-image" data-zoom="plan" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-plan.png"><img src="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-plan.png" width="1280" height="960" alt="Plan drafts · Edit the items you want to keep, then add them to the day’s schedule."></a>
+              <a class="stage-image" data-zoom="plan" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-plan.png"><img src="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-plan.png" width="1920" height="1080" alt="Plan drafts · Edit the items you want to keep, then add them to the day’s schedule."></a>
             </div>
             <div id="stage-source" class="panel stage-slide" role="tabpanel" aria-labelledby="stage-tab-source" tabindex="0">
               <div class="slide-copy">
@@ -100,28 +339,13 @@
                 <h2>Line-level evidence</h2>
                 <p>Read the highlighted line in context and judge the claim for yourself.</p><code>vault/research.md</code>
               </div>
-              <a class="stage-image" data-zoom="source" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-source.png"><img src="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-source.png" width="1440" height="1050" alt="Line-level evidence · Read the highlighted line in context and judge the claim for yourself."></a>
+              <a class="stage-image" data-zoom="source" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-source.png"><img src="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-source.png" width="1920" height="1080" alt="Line-level evidence · Read the highlighted line in context and judge the claim for yourself."></a>
             </div>
           </div>
         </div>
       </section>
-      <section data-sync-key="trust" aria-label="How the workspace works" class="trust">
-        <dl class="shell">
-          <div>
-            <dt>Evidence First</dt>
-            <dd>Every citation leads back to a passage.</dd>
-          </div>
-          <div>
-            <dt>Human-in-the-Loop</dt>
-            <dd>You approve the draft before it reaches disk.</dd>
-          </div>
-          <div>
-            <dt>Transparent Agent</dt>
-            <dd>Tool calls and reading coverage stay visible.</dd>
-          </div>
-        </dl>
-      </section>
       <section id="capabilities" class="section shell" data-sync-key="capabilities" aria-labelledby="capabilities-title">
+        <p class="folio">Guided replay</p>
         <h2 id="capabilities-title">Check an answer against the note</h2>
         <p class="intro">Send the preset question, follow a recorded search, then open the passages behind the answer. The replay runs entirely on this page.</p>
         <article id="qa-replay" class="replay card" aria-labelledby="replay-title">
@@ -291,81 +515,10 @@
           </article>
         </div>
       </section>
-      <section id="demos" class="section shell" data-sync-key="demos" aria-labelledby="demos-title">
-        <h2 id="demos-title">A guided tour of the demo Vault</h2>
-        <p class="intro">Pick a chapter to follow the workflow on a real product screen.</p>
-        <div class="theater" data-tabs>
-          <div class="tablist chapter-list" role="tablist" aria-label="Tour chapters">
-            <button type="button" role="tab" id="film-tab-hero-overview" aria-controls="film-hero-overview" aria-selected="true" tabindex="0"><strong>Workspace tour</strong><small>Guided preview</small></button>
-            <button type="button" role="tab" id="film-tab-demo-citation" aria-controls="film-demo-citation" aria-selected="false" tabindex="-1"><strong>Trace a citation</strong><small>Guided preview</small></button>
-            <button type="button" role="tab" id="film-tab-demo-review" aria-controls="film-demo-review" aria-selected="false" tabindex="-1"><strong>Read the coverage report</strong><small>Guided preview</small></button>
-            <button type="button" role="tab" id="film-tab-demo-draft-schedule" aria-controls="film-demo-draft-schedule" aria-selected="false" tabindex="-1"><strong>From draft to schedule</strong><small>Guided preview</small></button>
-          </div>
-          <div id="film-hero-overview" class="panel chapter" role="tabpanel" aria-labelledby="film-tab-hero-overview" tabindex="0">
-            <div class="theater-screen">
-              <!-- video:hero-overview -->
-              <a href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-qa.png" data-zoom="qa" class="poster"><img src="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-qa.png" width="1440" height="1050" alt="Answers with citations · Follow a citation from the answer to the note behind it." loading="lazy"></a>
-            </div>
-            <div class="chapter-caption">
-              <strong>Workspace tour</strong><span class="pending">Recording coming soon · Screenshot tour</span>
-              <a class="enlarge" data-zoom="qa" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-qa.png">View full image ↗</a>
-            </div>
-            <ol class="chapter-steps">
-              <li>Ask for a weekly review</li>
-              <li>Read the answer and its citations</li>
-              <li>Choose a follow-up task</li>
-            </ol>
-          </div>
-          <div id="film-demo-citation" class="panel chapter" role="tabpanel" aria-labelledby="film-tab-demo-citation" tabindex="0">
-            <div class="theater-screen">
-              <!-- video:demo-citation -->
-              <a href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-source.png" data-zoom="source" class="poster"><img src="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-source.png" width="1440" height="1050" alt="Line-level evidence · Read the highlighted line in context and judge the claim for yourself." loading="lazy"></a>
-            </div>
-            <div class="chapter-caption">
-              <strong>Trace a citation</strong><span class="pending">Recording coming soon · Screenshot tour</span>
-              <a class="enlarge" data-zoom="source" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-source.png">View full image ↗</a>
-            </div>
-            <ol class="chapter-steps">
-              <li>Open a citation</li>
-              <li>Find the highlighted line</li>
-              <li>Read the surrounding paragraph</li>
-            </ol>
-          </div>
-          <div id="film-demo-review" class="panel chapter" role="tabpanel" aria-labelledby="film-tab-demo-review" tabindex="0">
-            <div class="theater-screen">
-              <!-- video:demo-review -->
-              <a href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-execution.png" data-zoom="execution" class="poster"><img src="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-execution.png" width="1440" height="1050" alt="Review and coverage · Inspect the tool calls to see which files were read and where coverage ends." loading="lazy"></a>
-            </div>
-            <div class="chapter-caption">
-              <strong>Read the coverage report</strong><span class="pending">Recording coming soon · Screenshot tour</span>
-              <a class="enlarge" data-zoom="execution" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-execution.png">View full image ↗</a>
-            </div>
-            <ol class="chapter-steps">
-              <li>Set a date range</li>
-              <li>Inspect the tool calls</li>
-              <li>Check for unread records</li>
-            </ol>
-          </div>
-          <div id="film-demo-draft-schedule" class="panel chapter" role="tabpanel" aria-labelledby="film-tab-demo-draft-schedule" tabindex="0">
-            <div class="theater-screen">
-              <!-- video:demo-draft-schedule -->
-              <a href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-plan.png" data-zoom="plan" class="poster"><img src="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-plan.png" width="1280" height="960" alt="Plan drafts · Edit the items you want to keep, then add them to the day’s schedule." loading="lazy"></a>
-            </div>
-            <div class="chapter-caption">
-              <strong>From draft to schedule</strong><span class="pending">Recording coming soon · Screenshot tour</span>
-              <a class="enlarge" data-zoom="plan" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-plan.png">View full image ↗</a>
-            </div>
-            <ol class="chapter-steps">
-              <li>Preview the draft</li>
-              <li>Select and edit the items</li>
-              <li>Save to the target date</li>
-            </ol>
-          </div>
-        </div>
-      </section>
       <section id="screenshots" class="section shell" data-sync-key="screenshots" aria-labelledby="screenshots-title">
+        <p class="folio">Gallery</p>
         <h2 id="screenshots-title">Real product screenshots</h2>
-        <p class="intro">These screens come from a DeepSeek session on public demonstration notes. Open any image to inspect it at full size.</p>
+        <p class="intro">These preview screenshots show Qwen4-Max answers and a review. The settings page uses an example configuration. Select an image for full size.</p>
         <div class="filters interactive" role="group" aria-label="Filter screenshots">
           <button type="button" data-filter="all" aria-pressed="true">All screens</button>
           <button type="button" data-filter="read" aria-pressed="false">Search and chat</button>
@@ -374,32 +527,32 @@
         </div>
         <div class="gallery">
           <figure class="shot" data-category="read">
-            <a class="frame frame-qa" data-zoom="qa" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-qa.png"><img src="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-qa.png" width="1440" height="1050" alt="Answers with citations · Follow a citation from the answer to the note behind it." loading="lazy"></a>
+            <a class="frame frame-qa" data-zoom="qa" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-qa.png"><img src="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-qa.png" width="1920" height="1080" alt="Answers with citations · Follow a citation from the answer to the note behind it." loading="lazy"></a>
             <figcaption>
               <strong>Answers with citations</strong><span>Follow a citation from the answer to the note behind it.</span></figcaption>
           </figure>
           <figure class="shot" data-category="read">
-            <a class="frame frame-source" data-zoom="source" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-source.png"><img src="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-source.png" width="1440" height="1050" alt="Line-level evidence · Read the highlighted line in context and judge the claim for yourself." loading="lazy"></a>
+            <a class="frame frame-source" data-zoom="source" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-source.png"><img src="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-source.png" width="1920" height="1080" alt="Line-level evidence · Read the highlighted line in context and judge the claim for yourself." loading="lazy"></a>
             <figcaption>
               <strong>Line-level evidence</strong><span>Read the highlighted line in context and judge the claim for yourself.</span></figcaption>
           </figure>
           <figure class="shot" data-category="read">
-            <a class="frame frame-execution" data-zoom="execution" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-execution.png"><img src="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-execution.png" width="1440" height="1050" alt="Review and coverage · Inspect the tool calls to see which files were read and where coverage ends." loading="lazy"></a>
+            <a class="frame frame-execution" data-zoom="execution" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-execution.png"><img src="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-execution.png" width="1920" height="1080" alt="Review and coverage · Check how many files were read and where coverage ends." loading="lazy"></a>
             <figcaption>
-              <strong>Review and coverage</strong><span>Inspect the tool calls to see which files were read and where coverage ends.</span></figcaption>
+              <strong>Review and coverage</strong><span>Check how many files were read and where coverage ends.</span></figcaption>
           </figure>
           <figure class="shot" data-category="write">
-            <a class="frame frame-diary" data-zoom="diary" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-diary.png"><img src="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-diary.png" width="1280" height="960" alt="Diary preview · Check the Markdown and the target date before saving a diary entry." loading="lazy"></a>
+            <a class="frame frame-diary" data-zoom="diary" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-diary.png"><img src="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-diary.png" width="1920" height="1080" alt="Diary preview · Check the Markdown and the target date before saving a diary entry." loading="lazy"></a>
             <figcaption>
               <strong>Diary preview</strong><span>Check the Markdown and the target date before saving a diary entry.</span></figcaption>
           </figure>
           <figure class="shot" data-category="write">
-            <a class="frame frame-plan" data-zoom="plan" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-plan.png"><img src="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-plan.png" width="1280" height="960" alt="Plan drafts · Edit the items you want to keep, then add them to the day’s schedule." loading="lazy"></a>
+            <a class="frame frame-plan" data-zoom="plan" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-plan.png"><img src="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-plan.png" width="1920" height="1080" alt="Plan drafts · Edit the items you want to keep, then add them to the day’s schedule." loading="lazy"></a>
             <figcaption>
               <strong>Plan drafts</strong><span>Edit the items you want to keep, then add them to the day’s schedule.</span></figcaption>
           </figure>
           <figure class="shot" data-category="write">
-            <a class="frame frame-schedule" data-zoom="schedule" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-schedule.png"><img src="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-schedule.png" width="1280" height="960" alt="Daily schedule · Find the selected items under their scheduled date." loading="lazy"></a>
+            <a class="frame frame-schedule" data-zoom="schedule" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-schedule.png"><img src="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-schedule.png" width="1920" height="1080" alt="Daily schedule · Find the selected items under their scheduled date." loading="lazy"></a>
             <figcaption>
               <strong>Daily schedule</strong><span>Find the selected items under their scheduled date.</span></figcaption>
           </figure>
@@ -409,13 +562,14 @@
               <strong>Provider settings</strong><span>Choose a provider, inspect the endpoint and test the connection.</span></figcaption>
           </figure>
           <figure class="shot" data-category="setup">
-            <a class="frame frame-mobile" data-zoom="mobile" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-mobile.png"><img src="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-mobile.png" width="360" height="800" alt="Mobile workspace · Read a reply, open a source or continue a conversation from a narrow screen." loading="lazy"></a>
+            <a class="frame frame-mobile" data-zoom="mobile" href="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-mobile.png"><img src="/Second_Mind_PIAGENT_OPTIMIZE/assets/second-mind-mobile.png" width="1080" height="1740" alt="Mobile workspace · Read a reply, open a source or continue a conversation from a narrow screen." loading="lazy"></a>
             <figcaption>
               <strong>Mobile workspace</strong><span>Read a reply, open a source or continue a conversation from a narrow screen.</span></figcaption>
           </figure>
         </div>
       </section>
       <section id="privacy" class="section shell" data-sync-key="privacy" aria-labelledby="privacy-title">
+        <p class="folio">Your privacy</p>
         <h2 id="privacy-title">Bring your own keys</h2>
         <p class="intro">BYOK · Stored API keys stay on your server. The browser can only check whether a key is configured. Only the server attaches it to requests to your provider.</p>
         <div class="provider card" data-tabs>
@@ -455,6 +609,7 @@
         <p class="footnote">External models receive the question, attachments and selected excerpts. Remote embedding services receive text for indexing. Local keyword search works without a model key. <a class="text-link" href="https://github.com/kygoyuan2004/Second_Mind_PIAGENT_OPTIMIZE/blob/main/docs/data-flow.md">Data flow <span aria-hidden="true">↗</span></a></p>
       </section>
       <section id="architecture" class="section shell" data-sync-key="architecture" aria-labelledby="architecture-title">
+        <p class="folio">How it works</p>
         <h2 id="architecture-title">Where a request travels</h2>
         <p class="intro">Follow a request from the browser or desktop app through authentication, scoped reads and a confirmed write.</p>
         <div class="architecture card">
@@ -486,6 +641,7 @@
         </div>
       </section>
       <section id="knowledge-bases" class="section shell" data-sync-key="knowledge-bases" aria-labelledby="knowledge-bases-title">
+        <p class="folio">Libraries</p>
         <h2 id="knowledge-bases-title">Multiple knowledge bases, separate contexts</h2>
         <p class="intro">Switch the example Vault to see what travels with it. Each search reads one Vault.</p>
         <div class="vault card" data-tabs>
@@ -565,7 +721,7 @@
       </section>
       <section id="quickstart" class="deploy" data-sync-key="quickstart" aria-labelledby="quickstart-title">
         <div class="shell">
-          <h2 id="quickstart-title">Own Your Mind.</h2>
+          <h2 id="quickstart-title">Run it on your devices</h2>
           <div class="install-grid">
             <div>
               <h3>Open the demo Vault from source</h3>
@@ -586,7 +742,7 @@
                 <div class="command-head">
                   <strong>Git · Docker Engine + Compose v2</strong><button type="button" class="copy interactive">Copy</button>
                 </div>
-                <pre><code>git clone https://github.com/kygoyuan2004/Second_Mind_PIAGENT_OPTIMIZE.git
+                <pre tabindex="0"><code>git clone https://github.com/kygoyuan2004/Second_Mind_PIAGENT_OPTIMIZE.git
 cd Second_Mind_PIAGENT_OPTIMIZE
 ./install.sh</code></pre>
               </div>
@@ -594,7 +750,7 @@ cd Second_Mind_PIAGENT_OPTIMIZE
                 <div class="command-head">
                   <strong>Git · Docker Desktop</strong><button type="button" class="copy interactive">Copy</button>
                 </div>
-                <pre><code>git clone https://github.com/kygoyuan2004/Second_Mind_PIAGENT_OPTIMIZE.git
+                <pre tabindex="0"><code>git clone https://github.com/kygoyuan2004/Second_Mind_PIAGENT_OPTIMIZE.git
 cd Second_Mind_PIAGENT_OPTIMIZE
 ./install.sh</code></pre>
               </div>
@@ -602,7 +758,7 @@ cd Second_Mind_PIAGENT_OPTIMIZE
                 <div class="command-head">
                   <strong>Git · PowerShell + Docker Desktop</strong><button type="button" class="copy interactive">Copy</button>
                 </div>
-                <pre><code>git clone https://github.com/kygoyuan2004/Second_Mind_PIAGENT_OPTIMIZE.git
+                <pre tabindex="0"><code>git clone https://github.com/kygoyuan2004/Second_Mind_PIAGENT_OPTIMIZE.git
 cd Second_Mind_PIAGENT_OPTIMIZE
 powershell -ExecutionPolicy Bypass -File .\install.ps1</code></pre>
               </div>
@@ -615,6 +771,7 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1</code></pre>
         </div>
       </section>
       <section id="limits" class="section shell" data-sync-key="limits" aria-labelledby="limits-title">
+        <p class="folio">Before you start</p>
         <h2 id="limits-title">What is this workspace built for?</h2>
         <div class="limits-grid">
           <article>
@@ -648,7 +805,7 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1</code></pre>
       </section>
     </main>
     <footer class="shell">
-      <a class="brand" href="#main"><span class="mark" aria-hidden="true">SM</span><strong>Second Mind</strong></a>
+      <a class="brand" href="#main"><img class="mark" width="32" height="32" src="/Second_Mind_PIAGENT_OPTIMIZE/favicon.svg" alt="Second Mind" aria-hidden="true"><strong>Second Mind</strong></a>
       <nav aria-label="Footer navigation">
         <a class="text-link" href="https://github.com/kygoyuan2004/Second_Mind_PIAGENT_OPTIMIZE">GitHub <span aria-hidden="true">↗</span></a> <a href="https://github.com/kygoyuan2004/Second_Mind_PIAGENT_OPTIMIZE/tree/main/docs">Docs</a> <a href="https://github.com/kygoyuan2004/Second_Mind_PIAGENT_OPTIMIZE/blob/main/LICENSE">MIT</a> <a href="/Second_Mind_PIAGENT_OPTIMIZE/" hreflang="zh-CN" lang="zh-CN">中文</a>
       </nav>
