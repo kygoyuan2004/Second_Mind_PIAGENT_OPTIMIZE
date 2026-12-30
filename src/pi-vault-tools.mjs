@@ -6,7 +6,7 @@ import { VaultPathPolicy, pathError } from './path-policy.mjs';
 import { resolveSource } from './source-resolver.mjs';
 import { confirmPassage, registerEvidence } from './original/knowledge-evidence.mjs';
 import { ReadingCoverage } from './pi-reading-coverage.mjs';
-import { canReadImages, imageDescription, readNoteImages } from './note-image-tool.mjs';
+import { canReadImages, imageDescription, findImagesDescription, findNoteImages, readNoteImages } from './note-image-tool.mjs';
 
 const string = (maxLength) => ({ type: 'string', minLength: 1, maxLength });
 const integer = (minimum, maximum) => ({ type: 'integer', minimum, maximum });
@@ -182,9 +182,11 @@ export async function createVaultTools(store, task, { onRetrieval, onRead } = {}
         return { route: result.route, exhaustive: Boolean(result.exhaustive), complete: Boolean(result.complete),
           offset, total: hits.length, nextOffset: offset + limit < hits.length ? offset + limit : null, items };
       }),
-    ...(canReadImages(store, task) ? [nativeTool('read_note_images', imageDescription,
-      { path: notePath, line: integer(1, 2147483647), query: string(200), offset, limit: integer(1, 4),
-        clues: { type: 'array', minItems: 1, maxItems: 8, items: string(24) } }, [],
+    ...(canReadImages(store, task) ? [nativeTool('find_note_images', findImagesDescription,
+      { query: string(200), clues: { type: 'array', minItems: 1, maxItems: 8, items: string(24) } }, ['query', 'clues'],
+      (input, signal) => findNoteImages(store, task, input, signal)),
+    nativeTool('read_note_images', imageDescription,
+      { path: notePath, line: integer(1, 2147483647), query: string(200), offset, limit: integer(1, 4) }, ['path'],
       (input, signal) => readNoteImages(store, task, input, signal))] : []),
     nativeTool('read_note_outline', '读取 Markdown 标题层级、起止行和总行数。', { path: notePath }, ['path'], ({ path }, signal) =>
       readOutline(scan, path, signal)),

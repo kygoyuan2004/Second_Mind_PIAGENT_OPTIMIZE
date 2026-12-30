@@ -218,7 +218,9 @@ export async function executePiTask(manager, task, conversation, binding) {
         const finished = event.type === 'tool_execution_end';
         const details = finished && reading && !event.isError ? event.result?.details : null;
         const range = details?.readRange;
-        const title = event.toolName === 'read_note_images'
+        const title = event.toolName === 'find_note_images'
+          ? finished ? '已搜索图片文字' : '按线索找图'
+          : event.toolName === 'read_note_images'
           ? finished ? '已检查笔记配图' : '查阅图片文字和上下文'
           : reading ? finished && range ? '已读笔记原文' : '查阅笔记' : event.toolName;
         emit('activity', { toolName: event.toolName, title: (childRole ? childRole + ' · ' : '') + title,
