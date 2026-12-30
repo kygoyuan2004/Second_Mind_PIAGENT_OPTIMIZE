@@ -44,6 +44,7 @@ src/scripts/**
 !src/safe-web-reader.mjs
 !src/scripts/inspect-video.py
 !src/scripts/transcribe-audio.py
+!src/scripts/paired_audio.py
 !src/scripts/transcribe-video.py
 !src/sdk-knowledge-index.mjs
 !src/sdk-knowledge-store.mjs
@@ -133,3 +134,8 @@ public/study-plan/**
 !public/paired.js
 !public/paired.css
 !src/device-guest.mjs
+!public/paired-workspace.js
+!src/device-workspace.mjs
+!src/device-media.mjs
+!src/image-text.mjs
+!src/image-ocr.mjs

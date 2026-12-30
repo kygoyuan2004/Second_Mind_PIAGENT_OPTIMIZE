@@ -40,6 +40,7 @@ function setupTabs(group) {
       tab.setAttribute('aria-selected', String(i === index));
       tab.tabIndex = i === index ? 0 : -1;
       panels[i].hidden = i !== index;
+      if (i !== index && group.classList.contains('device-clips')) panels[i].querySelector('video')?.pause();
     });
     group.style.setProperty('--slide', index);
     if (focus) tabs[index].focus();
@@ -510,7 +511,7 @@ document.addEventListener('play', event => {
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) document.querySelectorAll('video').forEach(video => video.pause());
 });
-document.querySelectorAll('.link-demo').forEach(section => {
+document.querySelectorAll('.link-demo figure').forEach(section => {
   const video = section.querySelector('video');
   const markers = Array.from(section.querySelectorAll('[data-device-time]'));
   markers.forEach(button => button.addEventListener('click', () => {

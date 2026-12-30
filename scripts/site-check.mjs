@@ -540,7 +540,7 @@ async function main() {
     if (/\b(?:autoplay|loop)\b/u.test(tags(html, 'video').join(' '))) fail(htmlRelative + ': recordings require explicit playback');
     // The mobile walkthrough and every short must have a poster, file
     // and language-specific captions, even for the on-demand dialog.
-    for (const chapter of ['device-link', 'quick-look', 'demo-citation', 'demo-review', 'demo-draft-schedule', 'demo-writing', 'demo-video-notes', 'full-tour']) {
+    for (const chapter of ['device-writing', 'device-link', 'quick-look', 'demo-citation', 'demo-review', 'demo-draft-schedule', 'demo-writing', 'demo-video-notes', 'full-tour']) {
       const base = SITE_BASE + 'assets/videos/' + chapter;
       if (!html.includes(base + '.mp4')) fail(htmlRelative + ': missing chapter ' + chapter);
       for (const suffix of ['.mp4', '.jpg', '-' + language + '.vtt']) {

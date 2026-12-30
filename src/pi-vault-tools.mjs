@@ -101,10 +101,20 @@ export async function safeSearchResults(policy, results, signal) {
     for (const name of item.relatedPaths || []) {
       if (await accessible(name)) relatedPaths.push(name);
     }
+    const passages = [];
+    for (const p of item.passages || []) {
+      if (p.path !== item.path) continue;
+      const { path, line, quote, headings } = p;
+      if (p.basis === 'ocr') {
+        if (!p.image || !await accessible(p.image)) continue;
+        passages.push({ path, line, quote, headings: headings || [], basis: 'ocr', image: p.image,
+          imageHash: p.imageHash, anchor: p.anchor });
+      } else passages.push({ path, line, quote, headings: headings || [] });
+    }
+    if (item.passages?.some(p => p.basis === 'ocr') && !passages.some(p => p.basis === 'ocr')) continue;
     safe.push({ path: item.path, heading: item.heading, headings: item.headings || (item.heading ? [item.heading] : []),
       startLine: item.startLine, endLine: item.endLine, lineNumbers: item.lineNumbers, snippet: item.snippet, relatedPaths,
-      passages: (item.passages || []).filter((p) => p.path === item.path).map(({ path, line, quote, headings }) =>
-        ({ path, line, quote, headings: headings || [] })) });
+      passages });
   }
   return safe;
 }

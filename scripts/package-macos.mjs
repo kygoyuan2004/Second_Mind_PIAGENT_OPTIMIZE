@@ -1,3 +1,4 @@
+import { stageImageOcr } from './stage-image-ocr.mjs';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { createReadStream } from 'node:fs';
@@ -34,6 +35,7 @@ for (const entry of ['src', 'public', 'desktop', 'platform', 'package.json', 'pa
 }
 if (!process.env.npm_execpath) throw new Error('Run npm run desktop:build:mac.');
 run(process.execPath, [process.env.npm_execpath, 'ci', '--omit=dev', '--include=optional', '--ignore-scripts', '--no-audit', '--no-fund'], backend);
+await stageImageOcr(backend);
 process.env.CSC_IDENTITY_AUTO_DISCOVERY = 'false';
 await build({
   projectDir: root, publish: 'never', targets: Platform.MAC.createTarget(['dmg'], arch === 'arm64' ? Arch.arm64 : Arch.x64),

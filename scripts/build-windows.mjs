@@ -1,3 +1,4 @@
+import { stageImageOcr } from './stage-image-ocr.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -56,6 +57,7 @@ for (const filename of ['package.json', 'package-lock.json', 'LICENSE']) {
 const npmCli = process.env.npm_execpath;
 if (!npmCli) throw new Error('Run this script with npm run desktop:build:win so npm_execpath is available.');
 await run(process.execPath, [npmCli, 'ci', '--omit=dev', '--ignore-scripts', '--include=optional', '--os=win32', '--cpu=x64', '--no-audit', '--no-fund'], backend);
+await stageImageOcr(backend);
 for (const name of ['pi-ai', 'pi-agent-core']) {
   const directory = path.join(backend, 'node_modules', '@earendil-works', name);
   const manifest = JSON.parse(await fs.readFile(path.join(directory, 'package.json'), 'utf8'));
