@@ -148,6 +148,10 @@ jobs:
         run: |
           node scripts/desktop-coexistence.mjs survivor "$env:RUNNER_TEMP/two-desktop-editions" "$env:RUNNER_TEMP/claude-desktop/Second Mind.exe"
           exit $LASTEXITCODE
+      - name: Upgrade the published Pi v0.3.0 and verify shortcuts and workspace files
+        shell: pwsh
+        timeout-minutes: 30
+        run: ./scripts/windows-upgrade-acceptance.ps1
       - name: Upload acceptance evidence even on failure
         if: always()
         uses: actions/upload-artifact@v4
