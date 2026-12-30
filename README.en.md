@@ -34,8 +34,8 @@ This repository uses **Pi Agent**. It can call a tool-capable local model or a h
 | Goal | Where to start |
 | --- | --- |
 | Try it in a browser | [Replay a recorded Q&A](https://kygoyuan2004.github.io/Second-Mind/en/try/) with [three sample notes (ZIP)](https://kygoyuan2004.github.io/Second-Mind/assets/second-mind-demo-en.zip). Click a citation, view the next turn and export the result. No account or API key required. |
-| Install a desktop release | [v0.3.0](https://github.com/kygoyuan2004/Second_Mind_PIAGENT_OPTIMIZE/releases/tag/v0.3.0) for Windows and Linux x64, or macOS 14+ on Apple silicon and Intel. [v0.3.1 preview](https://kygoyuan2004.github.io/Second-Mind/en/download/#pi-preview) is a separate build. [First launch on macOS](docs/macos-desktop.md). |
-| Use the features in the tour | [Run the latest source](#run-the-latest-source) from `main`. The tour shows a development build. Release installers can differ in device pairing, the sample Vault and review tools. |
+| Install a desktop release | [v0.4.0](https://github.com/kygoyuan2004/Second_Mind_PIAGENT_OPTIMIZE/releases/tag/v0.4.0) for Windows x64, macOS 14+ (Apple silicon and Intel) and Linux x64 (AppImage and deb). |
+| Open the new workspace | Choose a local Vault. The sidebar switches between Q&A, diary and video notes. Pick a template above the input or pair another device from the top bar. |
 | Host a web workspace | [Use Docker](#docker-web) with the default host port `8788`. |
 
 ### Run the latest source
@@ -163,7 +163,7 @@ flowchart TD
 
 [Try the template editor](https://kygoyuan2004.github.io/Second-Mind/templates/). Start with one of six extra examples in Chinese, rename or reorder sections in your own language, and download the `.md` file. Open it in the template picker. Edits stay in the browser, so download your template before closing the page.
 
-The current source version has six built-in templates each for **Notes** (随心记) and **Diary** (日记). Use the template picker above the input. It remembers your choice for each mode and Vault. Choose **自己写** to start from a blank outline or edit your text without a model or **AI 整理** to request a draft.
+The desktop workspace has six built-in templates each for **Notes** (随心记) and **Diary** (日记). Use the template picker above the input. It remembers your choice for each mode and Vault. Choose **自己写** to start from a blank outline or edit your text without a model or **AI 整理** to request a draft.
 
 - **Personal templates** — Pick a local `.md` file for this page, or keep templates in `daily_doc/随心草稿/模板/` and `daily_doc/日记/模板/`. Existing `模板 1.md` files still work.
 - **Multiple entries per day** — If the date already has a diary, edit only the addition. Expand the read-only original and confirm the append. If another device saved first, reload the original, keep your edits and confirm again.

@@ -30,7 +30,8 @@ module.exports = {
   win: {
     icon: 'desktop/ui/icon.png',
     target: [{ target: 'nsis', arch: ['x64'] }],
-    signAndEditExecutable: false,
+    // Keep Electron resource editing enabled for the app icon and file version.
+    signExecutable: false,
     requestedExecutionLevel: 'asInvoker',
     legalTrademarks: 'Third-party names remain the property of their owners.',
   },
@@ -46,6 +47,6 @@ module.exports = {
     deleteAppDataOnUninstall: false,
     runAfterFinish: true,
     installerLanguages: ['zh_CN', 'en_US'],
-    shortcutName: 'Second Mind',
+    shortcutName: 'Second Mind (Pi Agent)',
   },
 };

@@ -2,7 +2,7 @@
 
 支持 Windows 10/11 x64。安装包已带有 Node.js、Python、媒体处理组件和 Pi Agent Core 与 Pi AI，无需预先安装开发工具。
 
-1. 运行 `SecondMindPi-<版本>-windows-x64-setup.exe`，按当前 Windows 用户安装。
+1. 运行 `SecondMindPi-<版本>-windows-x64-setup.exe`，按当前 Windows 用户安装。升级前请先在旧版菜单里点「退出」。桌面快捷方式为「Second Mind (Pi Agent)」，窗口标题为「Second Mind」。
 2. 启动后选择“本机使用”，通过目录选择器选择自己的 Markdown/Obsidian Vault。首次启动只建立关键词索引；模型、联网和 Embedding 需要在配置页面重新填写。
 3. 或选择“连接服务器”，填写现有服务器的 HTTPS 地址并使用原有账号登录。可信局域网可使用 HTTP，但录音权限仍由 Chromium 限制；需要录音时使用 HTTPS。
 
