@@ -29,7 +29,10 @@ jobs:
       - name: Verify native runner
         run: test "$(uname -m)" = '${{ matrix.machine }}' && test "$(node -p process.arch)" = '${{ matrix.arch }}'
       - run: npm ci
-      - run: npm run desktop:build:mac
+      - name: Test pinned runtime downloads
+        run: python3 -B test/desktop/macos-runtime-test.py
+      - name: Prepare native runtime and build the disk image
+        run: npm run desktop:build:mac
       - name: Mount the DMG, verify its contents and exercise the installed app
         env:
           ARCH: ${{ matrix.arch }}
@@ -64,8 +67,12 @@ jobs:
           "$runtime/ffprobe" -v error -show_streams "$work/test.wav" | grep -F codec_type=audio
           export SECOND_MIND_PACKAGED_EXECUTABLE="$app/Contents/MacOS/Second Mind"
           node --test --test-timeout=180000 test/desktop-shell.electron.mjs
-          # Verify only that the original service name exists in this disposable test keychain.
-          security find-generic-password -s 'Second Mind Pi Safe Storage' -a 'Second Mind Pi' "$keychain" >/dev/null
+          # Electron 44 appends " Key" to the account on non-App-Store builds.
+          # Check metadata only in the disposable keychain, never the password.
+          if ! security find-generic-password -s 'Second Mind Pi Safe Storage' -a 'Second Mind Pi Key' "$keychain" >/dev/null; then
+            echo '::error title=macOS upgrade::Missing the v0.3.0 Pi service or account in the temporary keychain'
+            exit 1
+          fi
           (cd "$dir" && shasum -a 256 "$name" > SHA256SUMS.txt && shasum -a 256 -c SHA256SUMS.txt)
       - uses: actions/upload-artifact@v4
         with:
