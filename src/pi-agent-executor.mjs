@@ -51,6 +51,8 @@ export function compactContext(messages, task, contextWindow) {
     if (!readRange) return message;
     const citations = [];
     for (const [id, p] of task.evidence || []) {
+      // A text read covers Markdown rows, never an OCR transcript of an embedded image.
+      if (p.basis === 'ocr') continue;
       if (p.path === path && p.line >= readRange[0] && p.line + p.quote.split('\n').length - 1 <= readRange[1]) {
         citations.push('〔依据：' + id + '〕' + p.quote);
       }

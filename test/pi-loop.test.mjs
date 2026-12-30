@@ -422,3 +422,49 @@ test('grouped citations never stitch together retrieval hits, separate reads, or
   assert.equal(f.task.evidence.size, 1);
   assert.ok(f.events.some(e => e.type === 'warning' && e.data.key === 'citation'));
 });
+
+test('Pi maps a streamed line citation on an image-only row back to that verified picture', async t => {
+  const f = await fixture(t);
+  const anchor = '![[棱镜.png|480]]';
+  const { registerEvidence } = await import('../src/original/knowledge-evidence.mjs');
+  const image = { path: 'Note.md', line: 2, quote: '白光照射棱镜\n紫光偏折更大', basis: 'ocr',
+    headings: [], image: '棱镜.png', imageHash: 'c'.repeat(64), anchor };
+  await fs.writeFile(path.join(f.root, 'Note.md'), '# 实验\n  ' + anchor + '  \n其他内容\n');
+  const citation = registerEvidence(f.task, image);
+  const endpoint = await localModel(t, (_body, _req, n) => n === 1
+    ? completion('', [['read_note_lines', { path: 'Note.md', startLine: 2, limit: 1 }]])
+    : completion(['白光〔依据：Note.md#', '2〕', '〔依据：Note.md#3〕']));
+  await run(f, binding(endpoint.url + '/v1'));
+  const text = f.events.filter(e => e.type === 'text').map(e => e.data.text).join('');
+  assert.equal(text, '白光' + citation);
+  assert.equal(f.task.evidence.size, 1);
+  assert.equal(f.task.evidence.get(citation.slice(4, -1)), image);
+});
+
+test('Pi never invents Markdown lines from OCR, and keeps mixed, changed or ambiguous rows verbatim', async () => {
+  const { readLineCitations } = await import('../src/pi-line-citations.mjs');
+  const img = { basis: 'ocr', path: '课件.md', line: 2, quote: '白光\n分散\n色带', image: '图.png',
+    headings: [], imageHash: 'e'.repeat(64), anchor: '![图](图.png)' };
+  const id = '0123456789abcdef';
+  const task = { kind: 'qa', evidence: new Map([[id, img]]) };
+  const citations = readLineCitations(task);
+  assert.equal(citations.filter('〔依据：课件.md#2〕〔依据：课件.md#3〕〔依据：课件.md#4〕'), '');
+  assert.equal(citations.filter('〔依据：' + id + '〕'), '〔依据：' + id + '〕');
+  const entry = { path: img.path, version: 1 };
+  const read = raw => {
+    citations.remember({ entry, startLine: 2, lines: [raw, '正文'], size: 90 });
+    return citations.filter('〔依据：课件.md#2〕');
+  };
+  for (const raw of [img.anchor + ' 正文', '![[新图.png]]', img.anchor + ' ![[另一张.png]]']) {
+    const ref = read(raw).slice(4, -1);
+    assert.equal(task.evidence.get(ref).basis, 'read');
+    assert.equal(task.evidence.get(ref).quote, raw);
+  }
+  assert.equal(read(img.anchor), '〔依据：' + id + '〕');
+  const range = citations.filter('〔依据：课件.md#2-3〕').slice(4, -1);
+  assert.equal(task.evidence.get(range).quote, img.anchor + '\n正文');
+  task.evidence.set('fedcba9876543210', { ...img, imageHash: 'f'.repeat(64) });
+  assert.equal(task.evidence.get(read(img.anchor).slice(4, -1)).basis, 'read');
+  entry.version++;
+  assert.equal(citations.filter('〔依据：课件.md#2〕'), '');
+});

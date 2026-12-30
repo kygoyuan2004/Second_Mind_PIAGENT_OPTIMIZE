@@ -22,6 +22,8 @@ export function readLineCitations(task) {
   }
   if (task.kind === 'qa') {
     for (const [, passage] of task.evidence || []) {
+      // OCR newlines belong to one image, never to subsequent Markdown rows.
+      if (passage.basis === 'ocr') continue;
       passage.quote.split('\n').forEach((quote, offset) => {
         add({ ...passage, line: passage.line + offset, quote });
       });
@@ -65,6 +67,18 @@ export function readLineCitations(task) {
     const { entry, version, path, line, quote, headings } = row;
     if (entry) {
       if (entry.version !== version || entry.failed) return '';
+      // A model can return note.md#7 after reading an image-only line.
+      // Reuse only an unambiguous OCR passage already delivered to this task.
+      // Mixed text, ranges and changed embeds retain the literal Markdown quote.
+      if (rows.get(id) === row && quote.startsWith('![')) {
+        let matched;
+        for (const [key, p] of task.evidence || []) {
+          if (p.basis !== 'ocr' || p.path !== path || p.line !== line || p.anchor !== quote) continue;
+          if (matched) { matched = undefined; break; }
+          matched = key;
+        }
+        if (matched) return `〔依据：${matched}〕`;
+      }
     } else {
       // Once opened, the actual reader output supersedes the search snapshot.
       const file = task.coverage?.entries.get(path);
