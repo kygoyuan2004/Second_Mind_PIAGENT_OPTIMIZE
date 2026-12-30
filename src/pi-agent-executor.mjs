@@ -52,7 +52,7 @@ export function compactContext(messages, task, contextWindow) {
     const citations = [];
     for (const [id, p] of task.evidence || []) {
       // A text read covers Markdown rows, never an OCR transcript of an embedded image.
-      if (p.basis === 'ocr') continue;
+      if (['ocr', 'image'].includes(p.basis)) continue;
       if (p.path === path && p.line >= readRange[0] && p.line + p.quote.split('\n').length - 1 <= readRange[1]) {
         citations.push('〔依据：' + id + '〕' + p.quote);
       }
@@ -218,7 +218,9 @@ export async function executePiTask(manager, task, conversation, binding) {
         const finished = event.type === 'tool_execution_end';
         const details = finished && reading && !event.isError ? event.result?.details : null;
         const range = details?.readRange;
-        const title = reading ? finished && range ? '已读笔记原文' : '查阅笔记' : event.toolName;
+        const title = event.toolName === 'read_note_images'
+          ? finished ? '已检查笔记配图' : '查阅图片文字和上下文'
+          : reading ? finished && range ? '已读笔记原文' : '查阅笔记' : event.toolName;
         emit('activity', { toolName: event.toolName, title: (childRole ? childRole + ' · ' : '') + title,
           stage: finished ? 'completed' : 'running',
           message: event.isError ? '工具调用未成功，可调整参数重试。'

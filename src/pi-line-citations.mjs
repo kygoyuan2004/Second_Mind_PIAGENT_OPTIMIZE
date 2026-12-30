@@ -23,7 +23,7 @@ export function readLineCitations(task) {
   if (task.kind === 'qa') {
     for (const [, passage] of task.evidence || []) {
       // OCR newlines belong to one image, never to subsequent Markdown rows.
-      if (passage.basis === 'ocr') continue;
+      if (['ocr', 'image'].includes(passage.basis)) continue;
       passage.quote.split('\n').forEach((quote, offset) => {
         add({ ...passage, line: passage.line + offset, quote });
       });
@@ -73,7 +73,7 @@ export function readLineCitations(task) {
       if (rows.get(id) === row && quote.startsWith('![')) {
         let matched;
         for (const [key, p] of task.evidence || []) {
-          if (p.basis !== 'ocr' || p.path !== path || p.line !== line || p.anchor !== quote) continue;
+          if (!['ocr', 'image'].includes(p.basis) || p.path !== path || p.line !== line || p.anchor !== quote) continue;
           if (matched) { matched = undefined; break; }
           matched = key;
         }
