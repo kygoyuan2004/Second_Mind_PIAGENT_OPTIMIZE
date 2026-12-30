@@ -17,14 +17,26 @@ jobs:
   linux:
     uses: ./.github/workflows/linux-desktop.yml
   macos:
+    permissions:
+      actions: read
+      contents: read
     uses: ./.github/workflows/macos-desktop.yml
   assemble:
+    permissions:
+      actions: read
+      contents: read
     needs: [verify, windows, linux, macos]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - run: python3 -I -B test/desktop/verified-macos-test.py
+      - name: Check the native archives that will be available to the matching tag
+        if: github.event_name == 'push' && github.ref_type == 'branch' && contains(github.event.head_commit.message, '[promote-mac]')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I -B scripts/verified-macos.py
       - uses: actions/download-artifact@v4
         with:
           pattern: SecondMindPi-*

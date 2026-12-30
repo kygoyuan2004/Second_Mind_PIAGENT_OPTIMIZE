@@ -1,7 +1,7 @@
 {
   "name": "second-mind-pi",
   "desktopName": "second-mind-pi.desktop",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Self-hosted Obsidian knowledge workspace powered by Pi Agent Core",
   "type": "module",
   "license": "MIT",

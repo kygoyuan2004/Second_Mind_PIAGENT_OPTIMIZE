@@ -6,6 +6,7 @@ permissions:
   contents: read
 jobs:
   native:
+    if: ${{ !(github.event_name == 'push' && github.ref_type == 'tag' && contains(github.event.head_commit.message, '[promote-mac]')) }}
     name: macOS ${{ matrix.arch }}
     strategy:
       fail-fast: false
@@ -80,4 +81,28 @@ jobs:
           path: |
             dist/macos/${{ matrix.arch }}/*.dmg
             dist/macos/${{ matrix.arch }}/SHA256SUMS.txt
+          if-no-files-found: error
+  promote:
+    if: github.event_name == 'push' && github.ref_type == 'tag' && contains(github.event.head_commit.message, '[promote-mac]')
+    name: Verify and reuse native builds from the successful candidate
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -I -B scripts/verified-macos.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SecondMindPi-macos-arm64
+          path: native/arm64/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SecondMindPi-macos-x64
+          path: native/x64/
           if-no-files-found: error

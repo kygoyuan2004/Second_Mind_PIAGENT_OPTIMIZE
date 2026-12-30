@@ -183,7 +183,8 @@ export async function createVaultTools(store, task, { onRetrieval, onRead } = {}
           offset, total: hits.length, nextOffset: offset + limit < hits.length ? offset + limit : null, items };
       }),
     ...(canReadImages(store, task) ? [nativeTool('read_note_images', imageDescription,
-      { path: notePath, line: integer(1, 2147483647), query: string(200), offset, limit: integer(1, 4) }, ['path'],
+      { path: notePath, line: integer(1, 2147483647), query: string(200), offset, limit: integer(1, 4),
+        clues: { type: 'array', minItems: 1, maxItems: 8, items: string(24) } }, [],
       (input, signal) => readNoteImages(store, task, input, signal))] : []),
     nativeTool('read_note_outline', '读取 Markdown 标题层级、起止行和总行数。', { path: notePath }, ['path'], ({ path }, signal) =>
       readOutline(scan, path, signal)),
