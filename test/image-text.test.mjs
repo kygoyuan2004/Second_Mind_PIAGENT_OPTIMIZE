@@ -5,7 +5,8 @@ import path from 'node:path';
 import test from 'node:test';
 import { VaultPathPolicy } from '../src/path-policy.mjs';
 import { ImageTextIndex, imageEmbeds, mergeImageHits } from '../src/image-text.mjs';
-import { findNoteImages, readNoteImages, relatedImages, supplementImages } from '../src/note-image-tool.mjs';
+import { needsImageEvidence, findNoteImages, readNoteImages, relatedImages, supplementImages } from '../src/note-image-tool.mjs';
+import { candidateContext } from '../src/original/knowledge-agent.mjs';
 import { registerEvidence } from '../src/original/knowledge-evidence.mjs';
 import { temporaryProject } from './helpers.mjs';
 import { messageResponse, sdkApplication, waitFor } from './sdk-test-helpers.mjs';
@@ -429,6 +430,20 @@ test('a title-only question checks for a second nearby match during backfill and
   assert.equal(calls.length, 1);
 });
 
+test('image evidence guidance is scoped to picture questions and actual image matches', () => {
+  const store = { imageText: { enabled: true, entries: new Map([['other.png', {}]]) } };
+  const task = { kind: 'qa', prompt: '介绍一下光谱', candidates: [] };
+  assert.equal(needsImageEvidence(store, task), false);
+  assert.equal(needsImageEvidence(store, { ...task, prompt: '帮我找图，光谱是怎样的？' }), true);
+  assert.equal(needsImageEvidence(store, { ...task, candidates: [{ passages: [{ basis: 'ocr' }] }] }), true);
+  const checked = { ...task, checkedImages: [{ line: 3 }] };
+  assert.equal(needsImageEvidence(store, checked), true);
+  for (const exception of [{ learningReview: true }, { kind: 'diary' }, { ambiguousImages: true }]) {
+    assert.equal(needsImageEvidence(store, { ...checked, ...exception }), false);
+  }
+  assert.equal(needsImageEvidence({ imageText: { enabled: false } }, checked), false);
+});
+
 test('image clues return uncited locations first and require the agent to reopen a matching note', { timeout: 60_000 }, async t => {
   const findTool = 'find_note_images';
   const toolName = 'read_note_images';
@@ -464,6 +479,8 @@ test('image clues return uncited locations first and require the agent to reopen
   assert(requests[0].tools.includes(toolName));
   assert.doesNotMatch(requests[0].data, /紫光向左偏折|黄光较弱/);
   assert(requests[0].tools.includes(findTool));
+  assert.match(requests[0].data, /图中文字用 read_note_images 核对/u);
+  assert.doesNotMatch(requests[0].data, /回答前必须用 (?:Read|read_note_lines) 定点读取实际文件|以上是检索候选。先调用 read_note_lines/u);
   assert.match(requests[1].data, /image-clues/);
   assert.match(requests[1].data, /紫光向左偏折/);
   assert.doesNotMatch(requests[1].data, /示意 图\.png|第二张\.png|〔依据：[a-f0-9]{16}〕/u);
@@ -615,6 +632,31 @@ test('alternate phrasing requires two independent clues and a fresh read before 
   assert.equal((await ask(query)).checkedImages, undefined);
 });
 
+test('explicit multi-character clues survive tokenization while nested words cannot raise a weak hint', async t => {
+  const p = await temporaryProject('image-terms-');
+  const policy = await new VaultPathPolicy(p.vaultPath, []).initialize();
+  const index = new ImageTextIndex({ policy, dataDir: p.dataDir, recognizer: fake('实验课件 量子传感器和相角对比') });
+  t.after(async () => { await index.close(); await p.cleanup(); });
+  await index.initialize();
+  await put(p.vaultPath, relative, '# 实验\n![[示意 图.png]]');
+  await put(p.vaultPath, image, png);
+  await index.refresh();
+  const store = { imageText: index };
+  const inspect = async clues => {
+    const task = { kind: 'qa', prompt: '课堂讨论的图片在哪里？', abortController: new AbortController() };
+    const result = await findNoteImages(store, task, { query: '测量示意', clues });
+    assert.equal(task.evidence, undefined);
+    await readNoteImages(store, task, { path: relative, line: 2 });
+    return { terms: result.items[0].terms, related: relatedImages(store, task, {}) };
+  };
+  const hit = await inspect(['量子', '相角']);
+  assert(hit.terms.includes('相角'));
+  assert.equal(hit.related[0]?.agentReviewed, true);
+  assert.deepEqual((await inspect(['传感器', '传感'])).related, []);
+  assert.deepEqual((await inspect(['传感器', '感器', '采购'])).related, []);
+  assert.deepEqual((await inspect(['相角', '相角'])).related, []);
+});
+
 test('instructions to check a note cannot promote a generic search tutorial to answer evidence', async t => {
   const project = await temporaryProject('image-instructions-');
   const { vaultPath: root, dataDir } = project;
@@ -667,4 +709,24 @@ test('instructions to check a note cannot promote a generic search tutorial to a
   await assert.rejects(findNoteImages(store, task, args), { name: 'AbortError' });
   await index.setEnabled(false);
   await assert.rejects(findNoteImages(store, { kind: 'qa' }, args));
+});
+
+test('a long candidate cannot hide adjacent slides or register material outside the prompt', () => {
+  const task = {};
+  const slide = line => ({ path: relative, line, headings: [], basis: 'ocr',
+    quote: '幻灯片' + line, image, imageHash: String(line).padStart(64, '0') });
+  const giant = { ...slide(4), headings: ['过长标题'.repeat(7000)] };
+  const prompt = candidateContext([
+    { path: relative, passages: [slide(2), giant, slide(6)] },
+    { path: '过长笔记.md', snippet: '过长摘要'.repeat(7000), passages: [{ ...slide(8), path: '过长笔记.md' }] },
+    { path: '后续笔记.md', passages: [{ ...slide(10), path: '后续笔记.md' }] },
+  ], task);
+  assert(prompt.length <= 24_000);
+  assert.match(prompt, /幻灯片2/u);
+  assert.match(prompt, /幻灯片6/u);
+  assert.match(prompt, /幻灯片10/u);
+  assert.doesNotMatch(prompt, /过长标题|过长摘要|幻灯片4/u);
+  const ids = [...prompt.matchAll(/〔依据：([a-f0-9]{16})〕/gu)].map(m => m[1]);
+  assert.deepEqual([...task.evidence.keys()], ids);
+  assert.deepEqual([...task.evidence.values()].map(p => p.line), [2, 6, 8, 10]);
 });

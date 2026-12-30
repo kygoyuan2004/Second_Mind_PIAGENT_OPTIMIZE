@@ -1,4 +1,4 @@
-import { supplementImages, relatedImages, imageInstructions } from '../note-image-tool.mjs';
+import { supplementImages, relatedImages, imageInstructions, needsImageEvidence } from '../note-image-tool.mjs';
 import { fillTemplate, writingPrompt } from './writing-templates.mjs';
 import { registerEvidence, citedEvidence } from './knowledge-evidence.mjs';
 import { KnowledgeInventories, isInventoryRequest, inventoryRange, inventoryError } from './knowledge-inventory.mjs';
@@ -222,29 +222,55 @@ function validateAttachments(value) {
   });
 }
 
-function candidateContext(results, task) {
+export function candidateContext(results, task) {
   if (!results.length) return '混合检索没有找到候选文件。仍需使用 knowledge_search/glob_notes/grep_notes 在全库复核。';
   let used = 0;
   const blocks = [];
   for (const [index, result] of results.entries()) {
-    const included = {};
-    const block = [
-      `${index + 1}. 路径：${result.path}`,
+    const remaining = 24_000 - used - (blocks.length ? 2 : 0);
+    if (remaining <= 0) break;
+    const location = `${index + 1}. 路径：${result.path}`;
+    if (location.length > remaining) continue;
+    let block = [
+      location,
       result.heading ? `   标题：${result.heading}` : '',
       result.startLine ? `   建议定点读取：${result.startLine}-${result.endLine || result.startLine} 行` : '',
       result.lineNumbers?.length ? `   实时命中行：${result.lineNumbers.join('、')}` : '',
       result.relatedPaths?.length ? `   关联原文/整理版：${result.relatedPaths.join(' · ')}` : '',
       result.snippet ? `   片段：${result.snippet}` : '',
-      ...(result.passages || []).slice(0, 16).map((p) =>
-        `   ${registerEvidence(included, p)} ${p.headings.join(' › ')} 第${p.line}行${p.basis === 'ocr' ? ' · 图片文字（本地 OCR，可能误读）' : p.basis === 'image' ? ' · 仅定位，未识别到文字' : ''}：${p.quote}`),
     ].filter(Boolean).join('\n');
-    if (used + block.length > 24_000) break;
-    // Register only the actual passages that fit into the model's context.
-    for (const passage of included.evidence?.values() || []) registerEvidence(task, passage);
+    if (block.length > remaining) block = location;
+    // Keep complete, citable passages. One oversized heading or excerpt
+    // should not discard the other slides or suppress all later notes.
+    for (const p of (result.passages || []).slice(0, 16)) {
+      const basis = p.basis === 'ocr' ? ' · 图片文字（本地 OCR，可能误读）' : p.basis === 'image' ? ' · 仅定位，未识别到文字' : '';
+      const suffix = ` ${p.headings.join(' › ')} 第${p.line}行${basis}：${p.quote}`;
+      if (block.length + suffix.length > remaining) continue;
+      const row = `\n   ${registerEvidence({}, p)}${suffix}`;
+      if (block.length + row.length > remaining) continue;
+      registerEvidence(task, p);
+      block += row;
+    }
+    if (blocks.length) used += 2;
     blocks.push(block);
     used += block.length;
   }
   return blocks.join('\n\n');
+}
+
+// Echo only identifiers which were actually included. Repeating the short
+// handles after long OCR text helps models copy the right marker per slide.
+function imageCitationHints(task) {
+  const pictures = [];
+  for (const [id, p] of task.evidence || []) {
+    if (p.basis !== 'ocr') continue;
+    pictures.push(`第${p.line}行 〔依据：${id}〕`);
+    if (pictures.length === 4) break;
+  }
+  return pictures.length ? [
+    '以下标记可直接复制。只引用能回答问题的图。每条用自己的话概括一句，紧跟对应标记，同标题的图也要区分。只解释图中文字直接说到的内容，不推测缺失的原因、公式和数值。',
+    ...pictures,
+  ] : [];
 }
 
 function retrievalContextFromConversation(conversation) {
@@ -929,6 +955,7 @@ export class KnowledgeAgentManager {
         this.emitRetrievalEmbedding(task, retrieval);
         task.candidates = await safeSearchResults(task.pathPolicy, retrieval.results, task.abortController.signal);
         await supplementImages(this.store, task, conversation);
+        const checkPictures = needsImageEvidence(this.store, task);
         if (task.checkedImages) this.emit(task, 'activity', {
           stage: 'completed', title: '已查阅相关配图', toolName: 'NoteImages',
           message: '定位了 ' + task.checkedImages.length + ' 张嵌图，其中 ' +
@@ -944,7 +971,9 @@ export class KnowledgeAgentManager {
           ] : []),
           retrieval.exhaustive
             ? '以下是实时穷举命中。不要把截断后的提示上下文当成全部结果；需要时用 knowledge_search 分页并以 glob_notes/grep_notes 复核。'
-            : '以下候选用于定位原文；回答前必须用 read_note_lines 定点读取实际文件，复杂或低置信问题继续主动检索。',
+            : checkPictures
+              ? '正文结论先用 read_note_lines 定点核对。图中文字用 read_note_images 核对。图片中的文字不属于笔记正文。'
+              : '以下候选用于定位原文；回答前必须用 read_note_lines 定点读取实际文件，复杂或低置信问题继续主动检索。',
           '',
           ...(this.store.imageText?.status().running ? [
             '本机还在索引图片。仅在相关时提醒用户部分嵌图尚未收录，不能把未命中视作库中不存在。可在「搜原文」查看进度。'
@@ -956,8 +985,11 @@ export class KnowledgeAgentManager {
           candidateContext(task.candidates, task),
           ...(!retrieval.exhaustive && task.candidates.length ? [
             '',
-            '以上是检索候选。先调用 read_note_lines 核对相关文件的正文再作答。按返回的行号在每个结论后标注〔依据：完整相对路径#行号〕。',
+            checkPictures
+              ? '涉及配图时按 path 和 line 用 read_note_images 核对，需要查找时用 find_note_images 换词。逐张概括图片文字，紧跟对应的 citation。图中没写的内容请明确说明。正文用 read_note_lines 核对。'
+              : '以上是检索候选。先调用 read_note_lines 核对相关文件的正文再作答。按返回的行号在每个结论后标注〔依据：完整相对路径#行号〕。',
           ] : []),
+          ...(checkPictures ? imageCitationHints(task) : []),
         ].join('\n');
         this.emit(task, 'activity', {
           stage: 'completed',
