@@ -32,12 +32,24 @@ jobs:
             echo "::error::Pi package would overwrite Claude SDK files"; exit 1
           fi
           sudo apt-get -o Acquire::Retries=3 update -qq
-          sudo apt-get install -y "$package"
+          sudo apt-get install -y "$package" gnome-keyring dbus-daemon
           binary=$(command -v second-mind-pi)
           test -x "$binary"
           test "$(realpath "$binary")" = '/opt/Second Mind Pi/second-mind-pi'
           grep -Fxq 'Name=Second Mind (Pi Agent)' /usr/share/applications/second-mind-pi.desktop
-          xvfb-run -a env SECOND_MIND_PACKAGED_EXECUTABLE="$binary" node --test test/desktop-shell.electron.mjs
+          # Only use the OS keyring inside this fresh home and session bus.
+          (
+            export HOME="$work/upgrade-home" XDG_RUNTIME_DIR="$work/upgrade-runtime"
+            export XDG_DATA_HOME="$HOME/.local/share" XDG_CONFIG_HOME="$HOME/.config"
+            mkdir -p -m 700 "$HOME" "$XDG_RUNTIME_DIR"
+            unset GNOME_KEYRING_CONTROL GNOME_KEYRING_PID DBUS_SESSION_BUS_ADDRESS
+            export SECOND_MIND_PACKAGED_EXECUTABLE="$binary" SECOND_MIND_TEST_SYSTEM_KEYRING=1
+            xvfb-run -a dbus-run-session -- bash -ec '
+              head -c 32 /dev/urandom | base64 | tr -d "\n" | gnome-keyring-daemon --unlock --components=secrets >/dev/null
+              gnome-keyring-daemon --start --components=secrets >/dev/null
+              node --test test/desktop-shell.electron.mjs
+            '
+          )
           original=$(node scripts/fetch-claude-installer.mjs)
           sudo apt-get install -y "$original"
           state="$RUNNER_TEMP/two-desktop-editions"

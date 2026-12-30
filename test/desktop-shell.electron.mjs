@@ -14,6 +14,33 @@ const appRoot = fileURLToPath(new URL('..', import.meta.url));
 const packagedExecutable = process.env.SECOND_MIND_PACKAGED_EXECUTABLE;
 const useSystemKeyring = process.platform === 'linux' && process.env.SECOND_MIND_TEST_SYSTEM_KEYRING === '1';
 
+// Exercise migration inside a disposable Secret Service session. The old
+// process uses the v0.3.0 product name and saves only a synthetic probe.
+async function legacyStorageProbe(fixture, env, sandboxed) {
+  const entry = path.join(fixture, 'previous-edition.cjs');
+  await fs.writeFile(entry, "require('electron').app.setName('Second Mind Pi');\n");
+  const previous = await _electron.launch({
+    // An explicit executable keeps Playwright's default basic-text store out of this probe.
+    executablePath: (await import('electron')).default,
+    chromiumSandbox: sandboxed,
+    args: [...(sandboxed ? [] : ['--no-sandbox']), '--disable-gpu', '--password-store=gnome-libsecret', entry],
+    env: { ...env, XDG_CONFIG_HOME: path.join(fixture, 'previous-config') },
+    timeout: 30_000,
+  });
+  try {
+    return await previous.evaluate(async ({ app, safeStorage }) => {
+      await app.whenReady();
+      if (app.getName() !== 'Second Mind Pi' || !safeStorage.isEncryptionAvailable() ||
+          safeStorage.getSelectedStorageBackend() !== 'gnome_libsecret') {
+        throw new Error('Previous app or Secret Service did not initialize: ' + app.getName() + ' / ' + safeStorage.getSelectedStorageBackend());
+      }
+      return safeStorage.encryptString('previous-pi-workspace').toString('base64');
+    });
+  } finally {
+    await previous.close();
+  }
+}
+
 async function mockServer(t, title) {
   const requests = [];
   const server = http.createServer((request, response) => {
@@ -52,6 +79,7 @@ test('Electron shell runs the real local backend, isolates remote connections, a
   }
   delete env.ELECTRON_RUN_AS_NODE;
   const sandboxed = process.env.SECOND_MIND_TEST_SANDBOX === '1';
+  const previousProbe = useSystemKeyring ? await legacyStorageProbe(fixture, env, sandboxed) : null;
   application = await _electron.launch({
     chromiumSandbox: sandboxed,
     ...(packagedExecutable ? { executablePath: path.resolve(packagedExecutable) } : {}),
@@ -62,6 +90,12 @@ test('Electron shell runs the real local backend, isolates remote connections, a
   if (sandboxed) assert.equal(await application.evaluate(({ app }) => app.commandLine.hasSwitch('no-sandbox')), false);
   const page = await application.firstWindow();
   await page.waitForLoadState('domcontentloaded');
+  assert.equal(await application.evaluate(({ app }) => app.getName()), 'Second Mind');
+  if (previousProbe) {
+    const canResume = await application.evaluate(({ safeStorage }, probe) =>
+      safeStorage.decryptString(Buffer.from(probe, 'base64')) === 'previous-pi-workspace', previousProbe);
+    assert.equal(canResume, true, 'An upgrade must still open the original Pi storage');
+  }
   assert.equal(await page.locator('h1').textContent(), '你的知识，随时继续。');
   assert.equal(await page.locator('#use-local-button').isDisabled(), true);
   await expect(page.locator('#create-demo-button')).toBeVisible();

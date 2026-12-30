@@ -8,7 +8,7 @@ Windows x64、Linux x64、macOS 14 及以上（Apple 芯片与 Intel） 现已�
 
 ## 下载与升级
 
-- 从 Second Mind Pi 0.3.0 升级时，认准文件名前缀 `SecondMindPi-`。新版应用窗口显示 Second Mind。 在应用菜单里点「退出」以关闭后台程序，再安装同一版本系列的更新。保留原有知识库和应用数据目录。
+- 从 Second Mind Pi 0.3.0 升级时，认准文件名前缀 `SecondMindPi-`。新版应用窗口显示 Second Mind。Linux 与 macOS 继续使用原有钥匙环标识。在应用菜单里点「退出」以关闭后台程序，再安装同一版本系列的更新。保留原有知识库和应用数据目录。
 - Windows 选 `SecondMindPi-0.4.0-windows-x64-setup.exe`。安装程序未签名。Linux 选 AppImage 或 deb。
 - macOS 请按芯片选择 arm64 或 x64 的 DMG。应用使用本地签名，未经 Apple 公证。
 - 本页提供 `SHA256SUMS.txt`。连接远程工作区时，界面由远程服务提供，也需要更新服务端。

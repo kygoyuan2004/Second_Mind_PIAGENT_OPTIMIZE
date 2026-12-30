@@ -64,6 +64,8 @@ jobs:
           "$runtime/ffprobe" -v error -show_streams "$work/test.wav" | grep -F codec_type=audio
           export SECOND_MIND_PACKAGED_EXECUTABLE="$app/Contents/MacOS/Second Mind"
           node --test --test-timeout=180000 test/desktop-shell.electron.mjs
+          # Verify only that the original service name exists in this disposable test keychain.
+          security find-generic-password -s 'Second Mind Pi Safe Storage' -a 'Second Mind Pi' "$keychain" >/dev/null
           (cd "$dir" && shasum -a 256 "$name" > SHA256SUMS.txt && shasum -a 256 -c SHA256SUMS.txt)
       - uses: actions/upload-artifact@v4
         with:

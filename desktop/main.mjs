@@ -10,6 +10,12 @@ import { connectionPartition, makeConnection } from './connections.mjs';
 import { deviceUrl, authenticatedHeaders, sameOrigin, allowedFrameUrl, canOpenExternal, isTrustedShellSender, validateRemoteUrl } from './security.mjs';
 import { protectPrivateDirectory, setNativeHelperPath } from '../platform/private-storage.mjs';
 
+// Electron uses the application name during startup to select the Linux secret
+// store and macOS Keychain entry. Keep the v0.3.0 identity for all Pi installs,
+// including new profiles, so it stays distinct from the Claude SDK edition.
+const keepStorageIdentity = process.platform === 'linux' || process.platform === 'darwin';
+if (keepStorageIdentity) app.setName('Second Mind Pi');
+
 const appRoot = fileURLToPath(new URL('..', import.meta.url));
 const desktopRoot = path.join(appRoot, 'desktop');
 const shellPath = path.join(desktopRoot, 'ui', 'index.html');
@@ -387,6 +393,8 @@ async function createTray() {
 }
 
 async function initialize() {
+  // Electron has selected the storage namespace by the time ready fires.
+  if (keepStorageIdentity) app.setName('Second Mind');
   await fs.mkdir(stateRoot, { recursive: true, mode: 0o700 });
   preferences = new Preferences(stateRoot);
   prefs = await preferences.load();
